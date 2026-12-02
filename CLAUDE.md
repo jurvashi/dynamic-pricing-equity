@@ -36,7 +36,8 @@ The full plan is in `docs/study_plan.md`. When the plan and this file disagree, 
   ← note the **trailing space** in the last name. CRLF line endings.
 - `DateTime` is text `YYYY-MM-DD HH:MM:SS.0000000` (7 fractional digits, always zero; `%f` won't
   parse it, so parse the first 19 chars). No timezone marker.
-- kWh values are space-padded (`" 0.073 "`); trim before casting. Max 3 dp in source; 0 ≤ kWh ≤ 10.761.
+- kWh values are space-padded (`" 0.073 "`); trim before casting. 0 ≤ kWh ≤ 10.761. About 1.0 M values carry float32 artefacts in the CSV text itself
+  (e.g. `1.4529999`, `10.7609997`), all within 1e-6 of 3 dp; they are kept as parsed (not rounded).
 - Oddities: 5,560 rows have kWh = the string `Null`. Each one is a single row per household, at an
   **off-grid** timestamp (e.g. 12:32:41). These are the only off-grid timestamps; 5 households consist
   of only that row. 115,453 duplicate (LCLid, DateTime) keys, always an exact duplicate (same kWh),
@@ -45,7 +46,8 @@ The full plan is in `docs/study_plan.md`. When the plan and this file disagree, 
 - Tariff: `data/raw/Tariffs.xlsx`, Sheet1 only (Sheet2/3 empty). Columns `TariffDateTime` (Excel
   datetime), `Tariff` ∈ {High, Normal, Low}. 17,520 rows = full 2013 half-hour grid, no gaps or dups.
   Shares: Normal 86.0%, Low 9.5%, High 4.5%. 69 High events (6–48 slots), 92 Low events (4–60 slots),
-  all starting on a 3-hour grid (02, 05, 08 … 23 h). 46 events cross midnight; 51 times a High and a
+  almost all starting on a 3-hour grid (02, 05, 08 … 23 h); 5 start
+  at 07:00 or 10:00 local (29 Jan, 9 Feb, 21 Mar). 46 events cross midnight; 51 times a High and a
   Low event are back-to-back with no Normal slot between them.
 - **Clock mismatch (evidence: ToU/Std ratio jump at event edges).** The ratio drops at tariff
   start +1 slot in GMT months, but at start −1 slot in BST months (same pattern at event ends and for
@@ -79,6 +81,20 @@ The full plan is in `docs/study_plan.md`. When the plan and this file disagree, 
     ±6 h (43 High, 45 Low), with event-specific fixed effects (Cengiz et al. 2019 stacking).
   - Control days must be free of *any* High/Low slot in the matched clock hours.
 
+## Decisions approved with the stage 5.1–5.3 plan (2026-12-02)
+- **D5 Day type.** `weekend` = Sat, Sun and the eight 2013 England & Wales bank holidays (listed in
+  config); everything else is `weekday`.
+- **D6 Clock.** Hour-of-day, slot-of-day, day type, date (also for date clustering) and control-day
+  matching all use **London local** time. UTC interval start `ts_start_utc` is the storage/join key.
+- **D7 Coverage.** Valid unique readings after cleaning (zeros count as present) ÷ 17,520.
+  `panel_2013.parquet` keeps coverage ≥ 0.80; the main sample filters to ≥ 0.90.
+- **D8 Control days.** Search ±28 days; ties → earlier date; DST dates (31 Mar, 27 Oct) are never
+  control dates; "event-free" means only the matched clock-hours are free; if fewer than 4 are found,
+  keep those found and log it.
+- **D9 Window.** [event start − 6 h, event end + 6 h) in elapsed time, end = first slot after the event.
+- **D10 EDA sample.** EDA runs on the ≥ 90 % analysis sample (the coverage plot uses all households).
+- **D11** Study-plan §4 corrected to 5,566 households (wording only).
+
 ## Stack and layout
 - Python 3.11+, DuckDB + Parquet for data, pandas/polars for small frames,
   `pyfixest` for fixed-effects OLS with two-way clustering (household, date),
@@ -93,6 +109,7 @@ The full plan is in `docs/study_plan.md`. When the plan and this file disagree, 
 - Fixed random seeds everywhere. Each stage reads its inputs from disk and writes outputs to disk.
 
 ## How to work
+- Commit after each stage, but never run `git push`. I review and push myself.
 - One stage per session. Start each stage in plan mode, show me the plan, wait for approval.
 - Develop on a small household sample (e.g. 200 households, set in config), run on the full data only once tests pass.
 - Every stage must write a short log to `outputs/logs/<stage>.md`: row counts in/out,
