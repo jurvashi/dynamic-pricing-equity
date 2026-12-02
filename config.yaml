@@ -1,0 +1,65 @@
+# Every tunable number for the pipeline lives here. See CLAUDE.md (decisions D1–D11).
+
+paths:
+  raw_glob: data/raw/LCL-June2015v2_*.csv
+  tariff_xlsx: data/raw/Tariffs.xlsx
+  interim: data/interim
+  processed: data/processed
+  logs: outputs/logs
+  tables: outputs/tables
+  figures: outputs/figures
+  duckdb_tmp: data/interim/.duckdb_tmp
+
+raw:
+  # Exact header of every consumption CSV (note the trailing space in the last name).
+  expected_header: "LCLid,stdorToU,DateTime,KWH/hh (per half hour) "
+  groups: [Std, ToU]
+
+year: 2013
+timezone: Europe/London
+slot_minutes: 30
+slots_per_year: 17520
+# D1: a reading stamped ts (UTC) covers [ts - 30 min, ts).
+stamp_convention: end
+
+prices_p_per_kwh:
+  flat: 14.228
+  High: 67.20
+  Normal: 11.76
+  Low: 3.99
+
+# D5: bank holidays count as "weekend" day type (England & Wales, 2013).
+bank_holidays:
+  - "2013-01-01"
+  - "2013-03-29"
+  - "2013-04-01"
+  - "2013-05-06"
+  - "2013-05-27"
+  - "2013-08-26"
+  - "2013-12-25"
+  - "2013-12-26"
+
+coverage:
+  main: 0.90
+  robustness: [0.80, 0.95]
+
+events:
+  window_hours: 6
+  n_control_days: 4
+  control_search_max_days: 28
+  # D8: 23/25-hour days break clock-hour matching.
+  exclude_control_dates: ["2013-03-31", "2013-10-27"]
+
+eda:
+  evening_peak_hours: [16, 20]   # [start, end) local hours
+  night_hours: [0, 6]
+  alignment_offsets: [-3, 3]     # half-hour offsets around event edges
+
+dev:
+  enabled: false                 # overridden by env DEV=1
+  n_households_per_group: 100
+  seed: 20131
+
+duckdb:
+  threads: 8
+  memory_limit: 9GB
