@@ -1,0 +1,12 @@
+duckdb
+pyarrow
+pandas
+numpy
+pyfixest
+scikit-learn
+lightgbm
+matplotlib
+pyyaml
+openpyxl
+pytest
+jupyter
