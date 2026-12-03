@@ -80,10 +80,13 @@ def ctl(cal, **kw):
 
 
 def test_controls_nearest_same_daytype_tiebreak():
-    # Wednesday 2013-02-13 event -> nearest weekdays: Tue 12 and Thu 14 (tie -> earlier first), Mon 11, Fri 15
+    # Wednesday 2013-02-13 event 17:00-19:00; window 11:00 Wed -> 01:00 Thu, i.e. spans two weekdays.
+    # Nearest: Tue 12, Thu 14 (tie -> earlier first), Mon 11. Fri 15 is rejected (D12a): its window
+    # spills into Sat 16 00:00-01:00, a weekend, where the event window has Thu 14, a weekday.
+    # Fri 8 is rejected for the same reason; Mon 18 is next.
     ev, cd, cs = ctl(make_cal([("2013-02-13 17:00", 4, "High")]))
-    assert cd.control_date.dt.strftime("%m-%d").tolist() == ["02-12", "02-14", "02-11", "02-15"]
-    assert cd.delta_days.tolist() == [-1, 1, -2, 2]
+    assert cd.control_date.dt.strftime("%m-%d").tolist() == ["02-12", "02-14", "02-11", "02-18"]
+    assert cd.delta_days.tolist() == [-1, 1, -2, 5]
     assert cd["rank"].tolist() == [1, 2, 3, 4]
     # control slots are the same LOCAL clock hours on the control date
     first = cs[cs.control_date == T("2013-02-12")]
@@ -97,12 +100,32 @@ def test_controls_weekend_and_bank_holiday():
 
 
 def test_controls_skip_days_with_event_in_matched_hours():
-    # Event Wed 13 Feb 17:00-19:00; Tue 12 Feb has a Low at 21:00 (inside matched window 11:00-01:00) -> skip
-    # Thu 14 Feb has a High at 06:00 (outside the matched hours) -> allowed
+    # Event Wed 13 Feb 17:00-19:00 (matched hours 11:00 -> 01:00 next day).
+    # Tue 12 Feb has a Low at 21:00, inside the matched hours -> skip Tue 12.
+    # Thu 14 Feb has a High at 04:00-05:00; its ±6 h window ends at 11:00, exactly where the
+    # matched hours begin -> Thu 14 allowed.
     ev, cd, _ = ctl(make_cal([("2013-02-13 17:00", 4, "High"), ("2013-02-12 21:00", 2, "Low"),
-                              ("2013-02-14 06:00", 2, "High")]))
+                              ("2013-02-14 04:00", 2, "High")]))
     c = cd[cd.event_id == "H001"].control_date.dt.strftime("%m-%d").tolist()
     assert "02-12" not in c and c[0] == "02-14"
+
+
+def test_controls_skip_other_events_windows():
+    # D12b: Thu 14 Feb has a High at 06:00-07:00. It is outside the matched hours (11:00 -> 01:00),
+    # but its ±6 h window [00:00, 13:00) overlaps them -> Thu 14 rejected.
+    ev, cd, _ = ctl(make_cal([("2013-02-13 17:00", 4, "High"), ("2013-02-14 06:00", 2, "High")]))
+    c = cd[cd.event_id == "H001"].control_date.dt.strftime("%m-%d").tolist()
+    assert "02-14" not in c and c[0] == "02-12"
+
+
+def test_controls_never_use_own_window():
+    # D12b: a 30-slot Low event (Wed 13 Feb 10:00 -> Thu 14 01:00) has a window 04:00 Wed -> 07:00 Thu.
+    # Control date Thu 14 would match 04:00 Thu -> 07:00 Fri, overlapping the event's own window.
+    ev, cd, cs = ctl(make_cal([("2013-02-13 10:00", 30, "Low")]))
+    assert "02-14" not in cd.control_date.dt.strftime("%m-%d").tolist()
+    own = set(cs.ts_start_utc) & set(build_window_slots(ev, make_cal([("2013-02-13 10:00", 30, "Low")]), cs, 6)
+                                     .query("not is_control").ts_start_utc)
+    assert not own
 
 
 def test_controls_cross_midnight_needs_both_days():

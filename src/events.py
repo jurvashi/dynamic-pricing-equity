@@ -2,8 +2,9 @@
 
 Event   = maximal run of consecutive High (or Low) half-hours in the tariff (local clock).
 Window  = [start - 6 h, end + 6 h) in elapsed time (D9), truncated at the year edges.
-Control = for each event, the 4 nearest dates of the same day type whose matched local clock-hours
-          over the whole window contain no High/Low slot (D4, D8); DST dates excluded; ties -> earlier.
+Control = for each event, the 4 nearest dates whose matched local clock-hours over the whole window
+          have the same day type date by date and lie outside every event's ±6 h window (D4, D8, D12);
+          DST dates excluded; ties -> earlier.
 
 Outputs
   data/processed/events.parquet        one row per event
@@ -79,20 +80,25 @@ def select_control_days(ev: pd.DataFrame, cal: pd.DataFrame, window_hours: float
                         max_days: int, exclude_dates: list[str]) -> tuple[pd.DataFrame, pd.DataFrame]:
     """Control dates and their matched window slots.
 
-    For an event starting on local date d0, a candidate date c (same day type as d0, 1..max_days away,
-    not excluded) is valid if every window slot, shifted by (c - d0) days on the LOCAL clock, exists
-    in the calendar, falls on a non-excluded date, and is Normal. Nearest first; ties -> earlier date.
-    Returns (control_days, control_slots).
+    For an event starting on local date d0, a candidate date c (1..max_days away, not excluded) is valid
+    if every window slot, shifted by (c - d0) days on the LOCAL clock:
+      - exists in the calendar and falls on a non-excluded date (D8);
+      - falls on a date with the same day type as the matching event-window date, date by date (D12a);
+      - lies outside every event's ±window, the event's own included (D12b), hence is also Normal.
+    Nearest first; ties -> earlier date. Returns (control_days, control_slots).
     """
     excl = {pd.Timestamp(x) for x in exclude_dates}
     cal_utc = pd.Index(cal["ts_start_utc"])
     local_unique = cal.drop_duplicates("ts_start_local", keep=False).set_index("ts_start_local")
     cal_by_utc = cal.set_index("ts_start_utc")
     dtype_by_date = cal.drop_duplicates("date_local").set_index("date_local")["day_type"]
+    in_any_window = pd.Index(pd.concat([event_window(e, cal_utc, window_hours)["ts_start_utc"]
+                                        for _, e in ev.iterrows()]).unique()) if len(ev) else pd.Index([])
     days, slots = [], []
     for _, e in ev.iterrows():
         win = event_window(e, cal_utc, window_hours)
         win_local = cal_by_utc.loc[win["ts_start_utc"], "ts_start_local"].to_numpy()
+        win_dtype = dtype_by_date.loc[pd.DatetimeIndex(win_local).normalize()].to_numpy()
         d0 = e["start_local"].normalize()
         cands = sorted([k for k in range(-max_days, max_days + 1) if k != 0], key=lambda k: (abs(k), k))
         rank = 0
@@ -105,9 +111,12 @@ def select_control_days(ev: pd.DataFrame, cal: pd.DataFrame, window_hours: float
                 continue
             if matched.normalize().isin(list(excl)).any():
                 continue
-            m = local_unique.loc[matched]
-            if (m["tariff"] != "Normal").any():
+            if (dtype_by_date.reindex(matched.normalize()).to_numpy() != win_dtype).any():   # D12a
                 continue
+            m = local_unique.loc[matched]
+            if m["ts_start_utc"].isin(in_any_window).any():                                   # D12b
+                continue
+            assert (m["tariff"] == "Normal").all()
             rank += 1
             days.append({"event_id": e["event_id"], "control_date": c, "delta_days": k, "rank": rank})
             s = win.copy()
@@ -171,8 +180,8 @@ def run(cfg: dict) -> None:
     full = ((ev.set_index("event_id")["n_slots"]) + 2 * slots_per_hour * ec["window_hours"]).reindex(trunc.index)
     log.kv("event windows truncated at year edge", int((trunc < full).sum()))
 
-    log.h(f"Control days ({ec['n_control_days']} nearest, same day type, ±{ec['control_search_max_days']} d, "
-          "matched clock-hours event-free, DST dates excluded)")
+    log.h(f"Control days ({ec['n_control_days']} nearest within ±{ec['control_search_max_days']} d; same day type on "
+          "every date of the window; outside every event's ±window; DST dates excluded)")
     log.table(ev.groupby(["type", "n_controls"]).size().rename("events").reset_index())
     log.kv("mean |delta_days|", float(cd["delta_days"].abs().mean()))
     log.kv("max |delta_days|", int(cd["delta_days"].abs().max()))

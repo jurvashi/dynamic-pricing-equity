@@ -1,7 +1,7 @@
 # Stage log: events
 
-- Run: 2026-12-02T12:53:53 (full data)
-- Runtime: 5 s
+- Run: 2026-12-03T11:34:54 (full data)
+- Runtime: 9 s
 
 ## Events
 
@@ -15,19 +15,23 @@
 - **events overlapping another event's ±6h window**: 73
 - **event windows truncated at year edge**: 0
 
-## Control days (4 nearest, same day type, ±28 d, matched clock-hours event-free, DST dates excluded)
+## Control days (4 nearest within ±28 d; same day type on every date of the window; outside every event's ±window; DST dates excluded)
 
 
 | type | n_controls | events |
 |---|---|---|
-| High | 2 | 1 |
-| High | 4 | 68 |
-| Low | 3 | 2 |
-| Low | 4 | 90 |
+| High | 1 | 1 |
+| High | 2 | 4 |
+| High | 3 | 5 |
+| High | 4 | 59 |
+| Low | 1 | 2 |
+| Low | 2 | 8 |
+| Low | 3 | 7 |
+| Low | 4 | 75 |
 
-- **mean |delta_days|**: 4.97031
+- **mean |delta_days|**: 8.49917
 - **max |delta_days|**: 28
-- **events with fewer than 4 controls**: 3
+- **events with fewer than 4 controls**: 27
 
 ## Window slots
 
@@ -37,14 +41,14 @@
 | High | False | event | 788 |
 | High | False | post | 828 |
 | High | False | pre | 828 |
-| High | True | event | 3,104 |
-| High | True | post | 3,288 |
-| High | True | pre | 3,288 |
+| High | True | event | 2,906 |
+| High | True | post | 3,120 |
+| High | True | pre | 3,120 |
 | Low | False | event | 1,660 |
 | Low | False | post | 1,104 |
 | Low | False | pre | 1,104 |
-| Low | True | event | 6,610 |
-| Low | True | post | 4,392 |
-| Low | True | pre | 4,392 |
+| Low | True | event | 5,920 |
+| Low | True | post | 4,068 |
+| Low | True | pre | 4,068 |
 
 - Outputs: `events.parquet`, `control_days.parquet`, `window_slots.parquet` (slot level; join to panel on ts_start_utc).
