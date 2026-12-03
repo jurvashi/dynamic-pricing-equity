@@ -199,7 +199,7 @@ def run(cfg: dict) -> None:
 
     log.h("Group comparison (household-level metrics summarised by group)")
     gc = table_group_comparison(con, "p", cfg)
-    gc.to_csv(tab("eda_group_comparison.csv"), index=False)
+    gc.to_csv(tab("eda_group_comparison.csv"), index=False, float_format="%.10g")
     log.table(gc.round(4))
     log.note("- Descriptive only. Groups self-selected into the tariff; differences are not effects of the tariff.")
 
@@ -217,7 +217,7 @@ def run(cfg: dict) -> None:
                                 avg(kwh) FILTER (WHERE tariff_group = 'Std') AS std FROM p GROUP BY 1""").df()
     lo, hi = cfg["eda"]["alignment_offsets"]
     rb = ratio_by_offset(agg, ev, range(lo, hi + 1))
-    rb.to_csv(tab("eda_alignment_check.csv"), index=False)
+    rb.to_csv(tab("eda_alignment_check.csv"), index=False, float_format="%.10g")
     fig_alignment(rb, fig("eda_alignment_check.png"))
     v = alignment_verdict(rb)
     log.table(v)

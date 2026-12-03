@@ -1,7 +1,7 @@
 # Stage log: eda
 
-- Run: 2026-12-02T19:28:01 (full data)
-- Runtime: 6 s
+- Run: 2026-12-02T19:28:35 (full data)
+- Runtime: 7 s
 
 ## Analysis sample (coverage ≥ 0.9)
 
