@@ -77,14 +77,17 @@ def event_window(ev_row: pd.Series, cal_utc: pd.Index, window_hours: float) -> p
 
 
 def select_control_days(ev: pd.DataFrame, cal: pd.DataFrame, window_hours: float, n_controls: int,
-                        max_days: int, exclude_dates: list[str]) -> tuple[pd.DataFrame, pd.DataFrame]:
+                        max_days: int, exclude_dates: list[str],
+                        extra_blocked: pd.Index | None = None) -> tuple[pd.DataFrame, pd.DataFrame]:
     """Control dates and their matched window slots.
 
     For an event starting on local date d0, a candidate date c (1..max_days away, not excluded) is valid
     if every window slot, shifted by (c - d0) days on the LOCAL clock:
       - exists in the calendar and falls on a non-excluded date (D8);
       - falls on a date with the same day type as the matching event-window date, date by date (D12a);
-      - lies outside every event's ±window, the event's own included (D12b), hence is also Normal.
+      - lies outside every event's ±window, the event's own included (D12b), hence is also Normal;
+      - is not in `extra_blocked` (UTC slots; used for placebo events, whose controls must also avoid
+        the real events' windows).
     Nearest first; ties -> earlier date. Returns (control_days, control_slots).
     """
     excl = {pd.Timestamp(x) for x in exclude_dates}
@@ -94,6 +97,8 @@ def select_control_days(ev: pd.DataFrame, cal: pd.DataFrame, window_hours: float
     dtype_by_date = cal.drop_duplicates("date_local").set_index("date_local")["day_type"]
     in_any_window = pd.Index(pd.concat([event_window(e, cal_utc, window_hours)["ts_start_utc"]
                                         for _, e in ev.iterrows()]).unique()) if len(ev) else pd.Index([])
+    if extra_blocked is not None:
+        in_any_window = in_any_window.union(pd.Index(extra_blocked))
     days, slots = [], []
     for _, e in ev.iterrows():
         win = event_window(e, cal_utc, window_hours)

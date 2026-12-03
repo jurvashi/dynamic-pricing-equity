@@ -1,4 +1,4 @@
-# Every tunable number for the pipeline lives here. See CLAUDE.md (decisions D1–D11).
+# Every tunable number for the pipeline lives here. See CLAUDE.md (decisions D1–D16).
 
 paths:
   raw_glob: data/raw/LCL-June2015v2_*.csv
@@ -54,6 +54,11 @@ eda:
   evening_peak_hours: [16, 20]   # [start, end) local hours
   night_hours: [0, 6]
   alignment_offsets: [-3, 3]     # half-hour offsets around event edges
+
+rq1:
+  ci_level: 0.95
+  # Bañales et al. (2026): average change in use during High / Low price periods, % of usual use
+  benchmark_pct: {High: -4.6, Low: 5.7}
 
 dev:
   enabled: false                 # overridden by env DEV=1
