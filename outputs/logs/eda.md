@@ -1,64 +1,76 @@
 # Stage log: eda
 
-- Run: 2026-12-02T19:28:35 (full data)
-- Runtime: 7 s
+- Run: 2026-12-02T19:35:16 (full data)
+- Produced by `notebooks/01_eda.ipynb` (self-contained); runtime 23 s
+- Main sample: coverage >= 90%
+- Figures: `eda_coverage.png`, `eda_event_calendar.png`, `eda_daily_use_distribution.png`, `eda_daily_load.png`, `eda_alignment_check.png`
+- Tables: `eda_group_comparison.csv`, `eda_alignment_check.csv`
 
-## Analysis sample (coverage ≥ 0.9)
+## Sample by coverage threshold
 
+| tariff_group   |   households_with_2013_data |   kept_at_80% |   kept_at_90% |   kept_at_95% |   all_zero_households |   median_coverage |
+|:---------------|----------------------------:|--------------:|--------------:|--------------:|----------------------:|------------------:|
+| Std            |                        4411 |          4138 |          4071 |          4034 |                     2 |            0.9999 |
+| ToU            |                        1117 |          1046 |          1038 |          1032 |                     0 |            0.9999 |
 
-| tariff_group | households | readings |
-|---|---|---|
-| Std | 4,071 | 71,227,166 |
-| ToU | 1,038 | 18,168,540 |
+## Price events
 
+| type   |   events |   median_hours |   min_hours |   max_hours |   weekend_or_holiday |   in_summer_time |   cross_midnight |   no_other_event_within_6h |
+|:-------|---------:|---------------:|------------:|------------:|---------------------:|-----------------:|-----------------:|---------------------------:|
+| High   |       69 |              6 |           3 |          24 |                   24 |               32 |                9 |                         43 |
+| Low    |       92 |              6 |           2 |          30 |                   28 |               38 |               37 |                         45 |
+- Back-to-back event pairs (no Normal half-hour between): 51
 
-## Group comparison (household-level metrics summarised by group)
+## Group comparison (household metrics, by group)
 
+| tariff_group   | metric             |   households |     mean |     p10 |   median |       p90 |
+|:---------------|:-------------------|-------------:|---------:|--------:|---------:|----------:|
+| Std            | kwh_per_day        |         4071 | 10.26    | 3.574   |   8.443  | 18.34     |
+| Std            | evening_peak_share |         4069 |  0.2295  | 0.1754  |   0.226  |  0.2876   |
+| Std            | night_share        |         4069 |  0.1499  | 0.08534 |   0.1395 |  0.2148   |
+| Std            | zero_share         |         4071 |  0.01187 | 0       |   0      |  0.003767 |
+| Std            | coverage           |         4071 |  0.9986  | 0.9991  |   0.9999 |  1        |
+| ToU            | kwh_per_day        |         1038 |  9.432   | 3.467   |   7.919  | 16.89     |
+| ToU            | evening_peak_share |         1038 |  0.233   | 0.1819  |   0.2305 |  0.2862   |
+| ToU            | night_share        |         1038 |  0.1418  | 0.08677 |   0.1366 |  0.1995   |
+| ToU            | zero_share         |         1038 |  0.01052 | 0       |   0      |  0.002301 |
+| ToU            | coverage           |         1038 |  0.9991  | 0.9993  |   0.9999 |  1        |
 
-| tariff_group | metric | households | mean | p10 | median | p90 |
-|---|---|---|---|---|---|---|
-| Std | kwh_per_day | 4,071 | 10.2609 | 3.5738 | 8.4426 | 18.3357 |
-| Std | evening_peak_share | 4,069 | 0.2295 | 0.1754 | 0.226 | 0.2876 |
-| Std | night_share | 4,069 | 0.1499 | 0.0853 | 0.1395 | 0.2148 |
-| Std | zero_share | 4,071 | 0.0119 | 0 | 0 | 0.0038 |
-| Std | coverage | 4,071 | 0.9986 | 0.9991 | 0.9999 | 1 |
-| ToU | kwh_per_day | 1,038 | 9.4318 | 3.4673 | 7.9187 | 16.8869 |
-| ToU | evening_peak_share | 1,038 | 0.233 | 0.1819 | 0.2305 | 0.2862 |
-| ToU | night_share | 1,038 | 0.1418 | 0.0868 | 0.1366 | 0.1995 |
-| ToU | zero_share | 1,038 | 0.0105 | 0 | 0 | 0.0023 |
-| ToU | coverage | 1,038 | 0.9991 | 0.9993 | 0.9999 | 1 |
+## Daily peak (time of highest mean kW)
 
-- Descriptive only. Groups self-selected into the tariff; differences are not effects of the tariff.
+| tariff_group   | season   | day_type   | peak_local_time   |   mean_kw |
+|:---------------|:---------|:-----------|:------------------|----------:|
+| Std            | BST      | weekday    | 20:30             |    0.5428 |
+| Std            | BST      | weekend    | 20:00             |    0.5308 |
+| Std            | GMT      | weekday    | 18:30             |    0.7902 |
+| Std            | GMT      | weekend    | 18:30             |    0.7945 |
+| ToU            | BST      | weekday    | 19:00             |    0.4963 |
+| ToU            | BST      | weekend    | 20:00             |    0.491  |
+| ToU            | GMT      | weekday    | 18:30             |    0.7528 |
+| ToU            | GMT      | weekend    | 18:30             |    0.741  |
 
-## Daily load profile
+## Alignment check (D1): offset of the largest jump
 
+| type   | season   | edge   |   step_at_offset | pass   |
+|:-------|:---------|:-------|-----------------:|:-------|
+| High   | BST      | end    |                3 | False  |
+| High   | BST      | start  |                0 | True   |
+| High   | GMT      | end    |                0 | True   |
+| High   | GMT      | start  |                0 | True   |
+| Low    | BST      | end    |                0 | True   |
+| Low    | BST      | start  |                0 | True   |
+| Low    | GMT      | end    |                0 | True   |
+| Low    | GMT      | start  |                0 | True   |
+- **Alignment verdict (pre-set rule): FAIL**
 
-| tariff_group | season | day_type | peak_local_time | mean_kw |
-|---|---|---|---|---|
-| Std | BST | weekday | 20:30 | 0.543 |
-| Std | BST | weekend | 20:00 | 0.531 |
-| Std | GMT | weekday | 18:30 | 0.79 |
-| Std | GMT | weekend | 18:30 | 0.795 |
-| ToU | BST | weekday | 19:00 | 0.496 |
-| ToU | BST | weekend | 20:00 | 0.491 |
-| ToU | GMT | weekday | 18:30 | 0.753 |
-| ToU | GMT | weekend | 18:30 | 0.741 |
+## Diagnostic: High / BST / end - event days vs matched control days (verdict unchanged)
 
-
-## Alignment check (D1)
-
-
-| type | season | edge | step_at_offset | pass |
-|---|---|---|---|---|
-| High | BST | end | 3 | False |
-| High | BST | start | 0 | True |
-| High | GMT | end | 0 | True |
-| High | GMT | start | 0 | True |
-| Low | BST | end | 0 | True |
-| Low | BST | start | 0 | True |
-| Low | GMT | end | 0 | True |
-| Low | GMT | start | 0 | True |
-
-- **alignment verdict**: FAIL
-- **The aligned ToU response does not switch at offset 0 for every type/season/edge. Reported as is; nothing was tuned.**
-- Figures: `eda_daily_load.png`, `eda_event_calendar.png`, `eda_coverage.png`, `eda_alignment_check.png`.
+| type   | season   | edge   |   offset |   ratio_event |   ratio_control |
+|:-------|:---------|:-------|---------:|--------------:|----------------:|
+| High   | BST      | end    |       -3 |        0.8662 |          0.9198 |
+| High   | BST      | end    |       -2 |        0.8695 |          0.9211 |
+| High   | BST      | end    |       -1 |        0.8678 |          0.9238 |
+| High   | BST      | end    |        0 |        0.9286 |          0.9221 |
+| High   | BST      | end    |        1 |        0.9366 |          0.9174 |
+| High   | BST      | end    |        2 |        0.9438 |          0.9141 |
+| High   | BST      | end    |        3 |        0.8803 |          0.8694 |

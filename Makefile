@@ -3,6 +3,10 @@
 # Note: `clean` is the data-cleaning STAGE (study plan 5.2), not a target that deletes outputs.
 
 PY := .venv/bin/python
+# Analysis stages are self-contained notebooks, executed in place (full data) or into
+# outputs/notebooks/dev/ (DEV=1) so the committed notebooks always show full-data results.
+NB_RUN = .venv/bin/jupyter nbconvert --to notebook --execute --ExecutePreprocessor.timeout=-1 \
+	$(if $(filter 1,$(DEV)),--output-dir outputs/notebooks/dev,--inplace)
 export DEV
 
 .PHONY: all test ingest clean events eda
@@ -22,4 +26,4 @@ events:
 	$(PY) -m src.events
 
 eda:
-	$(PY) -m src.eda
+	$(NB_RUN) notebooks/01_eda.ipynb
