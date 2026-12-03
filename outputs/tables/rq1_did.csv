@@ -1,0 +1,3 @@
+sample,term,beta,se,t,p,ci_low,ci_high,type,ci_includes_0,tou_mean_kwh,n_rows,n_households,n_dates,beta_pct,ci_low_pct,ci_high_pct,benchmark_pct_banales,interpretation
+real,tou_high,-0.01554943728,0.001596383529,-9.740414504,0,-0.01868917975,-0.01240969481,High,False,0.2233808277,71974286,5109,350,-6.507939577,-7.720568088,-5.263016797,-4.6,association
+real,tou_low,0.01155900616,0.001718513714,6.726164631,7.141776059e-11,0.008179059928,0.01493895239,Low,False,0.2098239343,71974286,5109,350,5.83008113,4.05617051,7.665522634,5.7,association
