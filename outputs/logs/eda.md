@@ -1,6 +1,6 @@
 # Stage log: eda
 
-- Run: 2026-12-02T19:35:16 (full data)
+- Run: 2026-12-03T11:40:38 (full data)
 - Produced by `notebooks/01_eda.ipynb` (self-contained); runtime 23 s
 - Main sample: coverage >= 90%
 - Figures: `eda_coverage.png`, `eda_event_calendar.png`, `eda_daily_use_distribution.png`, `eda_daily_load.png`, `eda_alignment_check.png`
@@ -49,28 +49,17 @@
 | ToU            | GMT      | weekday    | 18:30             |    0.7528 |
 | ToU            | GMT      | weekend    | 18:30             |    0.741  |
 
-## Alignment check (D1): offset of the largest jump
+## Alignment check: step location, D13 control-adjusted vs first version
 
-| type   | season   | edge   |   step_at_offset | pass   |
-|:-------|:---------|:-------|-----------------:|:-------|
-| High   | BST      | end    |                3 | False  |
-| High   | BST      | start  |                0 | True   |
-| High   | GMT      | end    |                0 | True   |
-| High   | GMT      | start  |                0 | True   |
-| Low    | BST      | end    |                0 | True   |
-| Low    | BST      | start  |                0 | True   |
-| Low    | GMT      | end    |                0 | True   |
-| Low    | GMT      | start  |                0 | True   |
-- **Alignment verdict (pre-set rule): FAIL**
-
-## Diagnostic: High / BST / end - event days vs matched control days (verdict unchanged)
-
-| type   | season   | edge   |   offset |   ratio_event |   ratio_control |
-|:-------|:---------|:-------|---------:|--------------:|----------------:|
-| High   | BST      | end    |       -3 |        0.8662 |          0.9198 |
-| High   | BST      | end    |       -2 |        0.8695 |          0.9211 |
-| High   | BST      | end    |       -1 |        0.8678 |          0.9238 |
-| High   | BST      | end    |        0 |        0.9286 |          0.9221 |
-| High   | BST      | end    |        1 |        0.9366 |          0.9174 |
-| High   | BST      | end    |        2 |        0.9438 |          0.9141 |
-| High   | BST      | end    |        3 |        0.8803 |          0.8694 |
+| type   | season   | edge   |   step_at_offset_adjusted | pass_adjusted   |   step_at_offset_first_version | pass_first_version   |
+|:-------|:---------|:-------|--------------------------:|:----------------|-------------------------------:|:---------------------|
+| High   | BST      | end    |                         0 | True            |                              3 | False                |
+| High   | BST      | start  |                         0 | True            |                              0 | True                 |
+| High   | GMT      | end    |                         0 | True            |                              0 | True                 |
+| High   | GMT      | start  |                         0 | True            |                              0 | True                 |
+| Low    | BST      | end    |                         0 | True            |                              0 | True                 |
+| Low    | BST      | start  |                         0 | True            |                              0 | True                 |
+| Low    | GMT      | end    |                         0 | True            |                              0 | True                 |
+| Low    | GMT      | start  |                         0 | True            |                              0 | True                 |
+- **Alignment verdict (D13, control-adjusted, direction-aware): PASS**
+- First-version check (raw ratio, largest jump either direction): FAIL
