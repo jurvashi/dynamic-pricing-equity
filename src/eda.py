@@ -10,13 +10,11 @@ Outputs
 from __future__ import annotations
 
 import matplotlib
+import matplotlib.pyplot as plt
+import numpy as np
+import pandas as pd
 
-matplotlib.use("Agg")
-import matplotlib.pyplot as plt  # noqa: E402
-import numpy as np  # noqa: E402
-import pandas as pd  # noqa: E402
-
-from src.common import ROOT, StageLog, duck, load_config, out_path  # noqa: E402
+from src.common import ROOT, StageLog, duck, load_config, out_path
 
 # Validated reference palette (dataviz skill, references/palette.md), categorical slots 1-2.
 BLUE, ORANGE = "#257de0", "#f47230"
@@ -66,7 +64,16 @@ def alignment_verdict(rb: pd.DataFrame) -> pd.DataFrame:
 
 
 # ---------------------------------------------------------------- figures / tables
-def fig_daily_load(con, panel: str, path) -> pd.DataFrame:
+def _finish(fig, path):
+    """Save and close when a path is given (pipeline); otherwise return the figure (notebook)."""
+    if path is None:
+        return fig
+    fig.savefig(path)
+    plt.close(fig)
+    return None
+
+
+def fig_daily_load(con, panel: str, path=None) -> pd.DataFrame:
     d = con.execute(f"""SELECT tariff_group, season, day_type, slot_local, 2 * avg(kwh) AS mean_kw
                         FROM {panel} GROUP BY ALL ORDER BY ALL""").df()
     fig, axes = plt.subplots(2, 2, figsize=(9, 5.5), sharex=True, sharey=True)
@@ -85,12 +92,11 @@ def fig_daily_load(con, panel: str, path) -> pd.DataFrame:
         ax.set_ylabel("Mean power per household (kW)")
     axes[0, 0].legend(frameon=False, title="Tariff group")
     fig.suptitle("Average daily load profile, 2013 (analysis sample)", x=0.01, ha="left", color=TEXT)
-    fig.savefig(path)
-    plt.close(fig)
+    _finish(fig, path)
     return d
 
 
-def fig_event_calendar(cal: pd.DataFrame, prices: dict, path) -> None:
+def fig_event_calendar(cal: pd.DataFrame, prices: dict, path=None):
     c = cal.drop_duplicates("ts_start_local")
     dates = pd.date_range(c.date_local.min(), c.date_local.max(), freq="D")
     grid = np.zeros((48, len(dates)))
@@ -112,8 +118,7 @@ def fig_event_calendar(cal: pd.DataFrame, prices: dict, path) -> None:
                matplotlib.patches.Patch(facecolor="#f4f4f4", edgecolor=GRID, label=f"Normal ({prices['Normal']:.2f} p/kWh)")]
     ax.legend(handles=handles, frameon=False, ncol=3, loc="upper left", bbox_to_anchor=(0, -0.12))
     ax.set_title("Dynamic-tariff price events, 2013 (one column per day)", loc="left", color=TEXT)
-    fig.savefig(path)
-    plt.close(fig)
+    return _finish(fig, path)
 
 
 def table_group_comparison(con, panel: str, cfg: dict) -> pd.DataFrame:
@@ -134,7 +139,7 @@ def table_group_comparison(con, panel: str, cfg: dict) -> pd.DataFrame:
     return pd.DataFrame(rows)
 
 
-def fig_coverage(hh: pd.DataFrame, cfg: dict, path) -> None:
+def fig_coverage(hh: pd.DataFrame, cfg: dict, path=None):
     """ECDF of 2013 coverage by group (households with any 2013 reading)."""
     fig, ax = plt.subplots(figsize=(7, 3.2))
     for g in ["Std", "ToU"]:
@@ -151,11 +156,10 @@ def fig_coverage(hh: pd.DataFrame, cfg: dict, path) -> None:
     ax.legend(frameon=False, loc="upper left")
     ax.set_title(f"Data coverage in 2013 (lines at {' / '.join(f'{t:.0%}' for t in ths)}; solid = main {main:.0%} rule)",
                  loc="left", color=TEXT)
-    fig.savefig(path)
-    plt.close(fig)
+    return _finish(fig, path)
 
 
-def fig_alignment(rb: pd.DataFrame, path) -> None:
+def fig_alignment(rb: pd.DataFrame, path=None):
     fig, axes = plt.subplots(2, 2, figsize=(9, 5.5), sharex=True)
     season_color = {"GMT": BLUE, "BST": ORANGE}
     for i, t in enumerate(["High", "Low"]):
@@ -173,8 +177,7 @@ def fig_alignment(rb: pd.DataFrame, path) -> None:
     axes[0, 0].legend(frameon=False, title="Season")
     fig.suptitle("Alignment check: the response should switch exactly at the dashed line in both seasons",
                  x=0.01, ha="left", color=TEXT)
-    fig.savefig(path)
-    plt.close(fig)
+    return _finish(fig, path)
 
 
 # ---------------------------------------------------------------- run
@@ -228,4 +231,5 @@ def run(cfg: dict) -> None:
 
 
 if __name__ == "__main__":
+    matplotlib.use("Agg")
     run(load_config())
