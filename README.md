@@ -160,7 +160,7 @@ Every decision is logged with counts in `outputs/logs/clean.md` and `outputs/log
 | Daylight-saving days (31 Mar, 27 Oct 2013) | Both are entirely Normal-price. Readings are mapped by local wall-clock time, never used as control days, and tested in pytest. |
 | Bills | A, B and C are computed over exactly the same half-hours for each household (asserted), then scaled to a full year. |
 
-**Design choices**, recorded as decisions D1–D29 during the project:
+**Main design choices** (the notebooks label them D1–D32):
 * **Event:** a run of consecutive High (or Low) half-hours. Window: event ± 6 h.
 * **Control days:** up to 4 nearest days of the same day type with no event-window overlap in the matched hours (search ±28 days).
 * **Day type:** weekday, or weekend/bank holiday.
