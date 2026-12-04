@@ -53,3 +53,18 @@
   - model-estimation error is still not in the CIs.
 - The H2a/H2c shares (84 % pay less, 16 % pay more) are per-household and contain model error. A model-free version
   (actual use at dynamic vs flat prices) gives 86 % / 14 %.
+
+## Robustness (`notebooks/06_robustness.ipynb`, D30–D32)
+- All headline results hold under 80 % and 95 % coverage and a ±3 h window (27 of 27 cells under the pre-set rule).
+  Only 15 of these cells are informative (β_H, β_L, mean B − A, C − B, C − A per variant). The β-in-% cells repeat
+  the kWh test, and the two shares are far from 0.
+- The coverage variants change only 0.8–1.5 % of households (about 99 % sample overlap with the main analysis), so
+  they are weak tests.
+- The ±3 h variant also re-selects control days (13 vs 27 events with fewer than 4 controls; mean distance 6.9 vs
+  8.5 days). Its 97 % ratio therefore mixes a narrower window, a new training set and new controls.
+- The bootstrap CIs leave out each household's model-estimation error, here as elsewhere.
+- Only one choice is changed at a time, and interactions are not tested. The ridge penalty is not re-tuned per variant
+  (α = 0.01 from notebook 04). No placebo is run per variant.
+- The ±3 h variant measures a narrower behavioural component by construction (−£6.81 vs −£7.03), and its usual-use model
+  trains on the hours 3–6 h from events.
+- Not run (future work): leave-one-event-out; log-kWh outcomes. The event study was not re-run under the variants.

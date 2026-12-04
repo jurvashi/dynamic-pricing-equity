@@ -61,18 +61,30 @@ Three bills per ToU household, over exactly the same half-hours:
 | ![Bill distributions](outputs/figures/fig2_bill_distributions.png) | **Figure 2.** Spread of B − A, C − B and C − A across ToU households. Std households show the spread due to model noise. |
 | ![Routine vs response](outputs/figures/fig3_components_scatter.png) | **Figure 3.** Each ToU household's behavioural component against its price-schedule effect, with quadrant shares. |
 
-### Robustness
+### Robustness ([notebook 06](notebooks/06_robustness.ipynb))
 
 The study plan (§5.6) lists five robustness checks. This project runs two of them:
+* **coverage thresholds of 80 % and 95 %**, instead of 90 %;
+* **a ±3 h event window**, instead of ±6 h.
 
-* **Coverage thresholds of 80 % and 95 %** (instead of 90 %): planned, results pending.
-* **A 3 h event window** (instead of 6 h): planned, results pending.
+Each variant changes one choice and re-runs the RQ1 difference-in-differences and the RQ2 bill decomposition, with everything else fixed. The rule, set before running, is that a result **holds** if it keeps its sign and its 95 % CI excludes 0.
+
+**All headline results hold under all three variants.** That means all 15 informative checks: β_H, β_L, and mean B − A, C − B and C − A in each variant. The other 12 cells of the 27 either repeat β in % or are shares that could hardly have a CI that includes 0. The coverage variants change only 0.8–1.5 % of households, so they are weak tests.
+
+| | main | 80 % coverage | 95 % coverage | ±3 h window |
+|---|---|---|---|---|
+| High-price change in use | −6.5 % | −6.5 % | −6.5 % | −6.3 % |
+| Low-price change in use | +5.8 % | +5.8 % | +5.9 % | +6.1 % |
+| B − A / C − B / C − A, £/yr | −6.10 / −7.03 / −13.14 | −6.09 / −7.09 / −13.18 | −6.07 / −7.07 / −13.13 | −6.09 / −6.81 / −12.90 |
+| share paying less | 84 % | 84 % | 84 % | 84 % |
+
+With ±3 h windows, the behavioural component is 97 % of its ±6 h value. That variant also changes the usual-use model's training hours and the control days, so this shows the result survives a narrower window, not exactly where the behaviour sits.
 
 The other checks are **future work**:
-* leave one event out at a time;
-* outcomes in log kWh instead of kWh.
+* leaving out one event at a time;
+* using log kWh as the outcome.
 
-Fake event dates (the placebo test) were run as part of RQ1 (failed) and RQ2 (passed), as reported above.
+Fake event dates (the placebo test) were run as part of RQ1 (failed) and RQ2 (passed), as reported above. The robustness checks do not change the "associations" reading: they vary the sample and the window, not the fact that households chose the tariff.
 
 ---
 
@@ -106,6 +118,7 @@ Fake event dates (the placebo test) were run as part of RQ1 (failed) and RQ2 (pa
    | `baseline` | `04_baseline_model.ipynb` | about 10 min | 3.1 GB |
    | `rq2_bills` | `05_rq2_bills.ipynb` | about 1 min | 2.3 GB |
    | `rq2_placebo` | `05b_rq2_placebo_windows.ipynb` | about 6 min | 3.3 GB |
+   | `events_w3` → `robustness` | ±3 h windows (`src/events.py --window-hours 3`), then `06_robustness.ipynb` | about 18 min | 11.0 GB |
    | `figures` | `07_figures.ipynb` | seconds | small |
 
    \*The committed event-study run took 10 h of wall-clock time because the machine slept. Keep it awake.
