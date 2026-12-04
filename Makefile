@@ -9,9 +9,9 @@ NB_RUN = .venv/bin/jupyter nbconvert --to notebook --execute --ExecutePreprocess
 	$(if $(filter 1,$(DEV)),--output-dir outputs/notebooks/dev,--inplace)
 export DEV
 
-.PHONY: all test ingest clean events placebo eda rq1_did rq1_es
+.PHONY: all test ingest clean events placebo eda rq1_did rq1_es baseline rq2_bills
 
-all: test ingest clean events placebo eda rq1_did rq1_es
+all: test ingest clean events placebo eda rq1_did rq1_es baseline rq2_bills
 
 test:
 	$(PY) -m pytest
@@ -36,3 +36,9 @@ rq1_did:
 
 rq1_es:
 	$(NB_RUN) notebooks/03_rq1_eventstudy.ipynb
+
+baseline:
+	$(NB_RUN) notebooks/04_baseline_model.ipynb
+
+rq2_bills:
+	$(NB_RUN) notebooks/05_rq2_bills.ipynb
