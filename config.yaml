@@ -1,4 +1,4 @@
-# Every tunable number for the pipeline lives here. See CLAUDE.md (decisions D1–D29).
+# Every tunable number for the pipeline lives here. See CLAUDE.md (decisions D1–D32).
 
 paths:
   raw_glob: data/raw/LCL-June2015v2_*.csv
@@ -81,3 +81,10 @@ dev:
 duckdb:
   threads: 8
   memory_limit: 9GB
+
+# D30-D31 robustness variants: each changes one thing from the main spec (coverage 0.90, window 6 h)
+robustness:
+  variants:
+    cov80: {coverage: 0.80, window_hours: 6}
+    cov95: {coverage: 0.95, window_hours: 6}
+    win3:  {coverage: 0.90, window_hours: 3}

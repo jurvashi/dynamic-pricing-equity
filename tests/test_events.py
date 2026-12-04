@@ -156,3 +156,28 @@ def test_build_window_slots():
     grid = ws[~ws.is_control].rel_slot_start.tolist()
     for _, g in ws[ws.is_control].groupby("control_date"):
         assert g.rel_slot_start.tolist() == grid
+
+
+def test_window_3h_is_6h_minus_outer_hours():
+    # D30 win3: same event, the 3 h window is the 6 h window without its first and last 3 h
+    cal = make_cal([("2013-07-10 17:00", 6, "High")])
+    e = find_events(cal, TZ).iloc[0]
+    w6 = event_window(e, pd.Index(cal.ts_start_utc), 6)
+    w3 = event_window(e, pd.Index(cal.ts_start_utc), 3)
+    assert len(w3) == 6 + 6 + 6
+    assert w3.ts_start_utc.tolist() == w6.ts_start_utc.iloc[6:-6].tolist()
+    assert w3.rel_slot_start.min() == -6 and w3.rel_slot_end.max() == 5
+
+
+def test_controls_window_size_flows_through_d12b():
+    # Same layout as test_controls_skip_other_events_windows: Thu 14 Feb High 06:00-07:00.
+    # 6 h: its window [00:00, 13:00) overlaps the matched hours 11:00 -> 01:00 -> Thu 14 rejected.
+    # 3 h: its window [03:00, 10:00) and the matched hours 14:00 -> 22:00 do not overlap -> Thu 14 allowed.
+    cal = make_cal([("2013-02-13 17:00", 4, "High"), ("2013-02-14 06:00", 2, "High")])
+    _, cd6, _ = ctl(cal)
+    _, cd3, cs3 = ctl(cal, window_hours=3)
+    c6 = cd6[cd6.event_id == "H001"].control_date.dt.strftime("%m-%d").tolist()
+    c3 = cd3[cd3.event_id == "H001"].control_date.dt.strftime("%m-%d").tolist()
+    assert "02-14" not in c6 and c3[:2] == ["02-12", "02-14"]
+    first = cs3[(cs3.event_id == "H001") & (cs3.control_date == T("2013-02-12"))]
+    assert first.ts_start_utc.min() == T("2013-02-12 14:00") and len(first) == 6 + 4 + 6

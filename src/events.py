@@ -154,9 +154,15 @@ def build_window_slots(ev: pd.DataFrame, cal: pd.DataFrame, control_slots: pd.Da
     return out[cols].sort_values(["event_id", "is_control", "control_date", "ts_start_utc"]).reset_index(drop=True)
 
 
-def run(cfg: dict) -> None:
-    log = StageLog("events", cfg)
-    ec = cfg["events"]
+def run(cfg: dict, window_hours: float | None = None) -> None:
+    """Main run uses config events.window_hours. A robustness run (D30) passes another window size; its outputs get
+    the suffix `_w<hours>` (e.g. window_slots_w3.parquet, logs/events_w3.md) and the main files are not touched."""
+    ec = dict(cfg["events"])
+    sfx = ""
+    if window_hours is not None and window_hours != ec["window_hours"]:
+        ec["window_hours"] = window_hours
+        sfx = f"_w{window_hours:g}"
+    log = StageLog("events" + sfx, cfg)
     cal = pd.read_parquet(out_path(cfg, "processed", "slot_calendar.parquet"))
     ev = flag_clean_windows(find_events(cal, cfg["timezone"]), ec["window_hours"])
     cd, cs = select_control_days(ev, cal, ec["window_hours"], ec["n_control_days"],
@@ -165,9 +171,9 @@ def run(cfg: dict) -> None:
     ev = ev.merge(cd.groupby("event_id").size().rename("n_controls").reset_index(), on="event_id", how="left")
     ev["n_controls"] = ev["n_controls"].fillna(0).astype(int)
 
-    ev.to_parquet(out_path(cfg, "processed", "events.parquet"), index=False)
-    cd.to_parquet(out_path(cfg, "processed", "control_days.parquet"), index=False)
-    ws.to_parquet(out_path(cfg, "processed", "window_slots.parquet"), index=False)
+    ev.to_parquet(out_path(cfg, "processed", f"events{sfx}.parquet"), index=False)
+    cd.to_parquet(out_path(cfg, "processed", f"control_days{sfx}.parquet"), index=False)
+    ws.to_parquet(out_path(cfg, "processed", f"window_slots{sfx}.parquet"), index=False)
 
     log.h("Events")
     summ = ev.groupby("type").agg(events=("event_id", "size"), event_days=("date_local", "nunique"),
@@ -193,9 +199,16 @@ def run(cfg: dict) -> None:
     log.kv("events with fewer than %d controls" % ec["n_control_days"], int((ev.n_controls < ec["n_control_days"]).sum()))
     log.h("Window slots")
     log.table(ws.groupby(["type", "is_control", "phase"]).size().rename("slots").reset_index())
-    log.note("- Outputs: `events.parquet`, `control_days.parquet`, `window_slots.parquet` (slot level; join to panel on ts_start_utc).")
+    log.kv("window hours", ec["window_hours"])
+    log.kv("event-window half-hours (union)", int(ws.loc[~ws.is_control, "ts_start_utc"].nunique()))
+    log.note(f"- Outputs: `events{sfx}.parquet`, `control_days{sfx}.parquet`, `window_slots{sfx}.parquet` "
+             "(slot level; join to panel on ts_start_utc).")
     log.write()
 
 
 if __name__ == "__main__":
-    run(load_config())
+    import argparse
+
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--window-hours", type=float, default=None, help="robustness window (D30); default: config")
+    run(load_config(), ap.parse_args().window_hours)
