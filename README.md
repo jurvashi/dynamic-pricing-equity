@@ -185,25 +185,13 @@ The full running list is in [docs/limitations.md](docs/limitations.md). The most
 
 ## How this was built
 
-The analysis was carried out with **Claude Code** (an AI coding assistant) working under the author's direction, with these safeguards:
+The code in this repository was drafted with **Claude Code**, an AI coding assistant, working under the author's direction. The author set the research questions and approved every methodological decision. The author is re-checking all of the code.
 
-* **Project rules in `CLAUDE.md`.** A standing instruction file sets hard rules:
-  * use only these data;
-  * never impute;
-  * report only aggregates;
-  * no income or class proxies;
-  * never change a methodological choice without the author's approval;
-  * report failed checks plainly, without tuning until they pass.
+Two safeguards are built into the code itself:
+* **Tests.** The data-processing modules in `src/` have pytest tests on small synthetic data.
+* **Asserts.** Each notebook checks its non-trivial functions on hand-computed toy examples before using real data. It also asserts invariants such as one reading per household and half-hour, prices only in {High, Normal, Low}, and bills A, B and C over identical half-hours.
 
-  It also records every approved decision (D1–D29), with dates and results. Checks added after seeing results are labelled as such.
-* **Plan first, one stage at a time.** Each stage was planned in writing, approved by the author, developed on a 200-household sample, and only then run on the full data. Every stage was committed separately (see the git history).
-* **An independent reviewer agent.** After each stage, a separate read-only reviewer agent (`methods-reviewer`) checked the work against the study plan. Its checklist covers plan fidelity, data integrity, leakage, identification, and whether every number quoted in the text matches the executed output. The reviewer reported problems without fixing them. Its findings were then fixed, or recorded as limitations. Examples:
-  * a toy check that did not exercise the real SQL;
-  * a hypothesis verdict that overstated the evidence;
-  * a placebo argument that ran in the wrong direction.
-* **Verification inside the code.** `src/` modules have pytest tests on small synthetic fixtures. Each notebook checks its non-trivial functions with `assert`s on hand-computed toy examples before touching real data, and asserts invariants such as unique (household, half-hour) keys, prices only in {High, Normal, Low}, and identical half-hours for bills A, B and C.
-
-The author is responsible for the research questions, every methodological decision, and the interpretation.
+The author is responsible for the research questions, the methodological decisions and the interpretation.
 
 ---
 
