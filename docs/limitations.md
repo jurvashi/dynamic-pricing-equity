@@ -25,3 +25,21 @@
   failed at Low-event times).
 - The full run needs the Mac awake and on power: it took 10 h of wall-clock time because the machine slept
   overnight (projected about 20 min awake).
+
+## RQ2 usual consumption and bills (`notebooks/04_baseline_model.ipynb`, `05_rq2_bills.ipynb`)
+- The behavioural component covers only the event ±6 h windows (D23). Use moved further away, and any effect of
+  simply being on the tariff, are not captured.
+- Household-bootstrap CIs reflect which households were sampled, not the uncertainty of each household's model.
+- Per-household behavioural components are noisy: under pure model error (Std households) the mean |C − B| is
+  £6.28/yr, about the size of the ToU average (−£7.03). Shares, concentration and "who responded" cannot be read
+  per household. The Std noise benchmark was added after seeing the results (descriptive only).
+- The ridge penalty chosen (α = 0.01) is the smallest value on the pre-set grid; held-out error barely changes
+  between 0.01 and 0.1.
+- 1.0 % of event-window predictions are negative (kept, not clipped).
+- The flat-tariff false-response check (D27) passes, but it cannot fail by design. Each model uses the Std-group mean
+  as an input (α = 0.01), so the Std average prediction reproduces the Std mean at every half-hour. It cannot
+  detect ToU-specific bias at event times (found in review, after the results). A check that can fail, e.g. ToU
+  models over the RQ1 placebo windows, has been proposed and not run. The RQ1 placebo failed, so all RQ2 results
+  are associations.
+- The H2a/H2c shares (84 % pay less, 16 % pay more) are per-household and contain model error. A model-free version
+  (actual use at dynamic vs flat prices) gives 86 % / 14 %.

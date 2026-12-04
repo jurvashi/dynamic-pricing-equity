@@ -1,0 +1,4 @@
+quantity,estimate,ci_low,ci_high,unit
+Std mean C − B (behavioural),0.007317266314,-0.2754104881,0.3012283013,£/household/year
+Std mean |C − B|,6.279730377,6.053125332,6.509003498,£/household/year
+"ToU mean C − B, for scale",-7.033533862,-7.95462989,-6.126586188,£/household/year

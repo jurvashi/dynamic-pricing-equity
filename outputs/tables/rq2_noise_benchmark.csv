@@ -1,0 +1,9 @@
+statistic,ToU,Std (model noise only)
+households,1038,4071
+sd of C − B (£/yr),15.13526247,9.712860535
+mean |C − B| (£/yr),10.35395161,6.279730377
+share C − B < 0,0.7129094412,0.5101940555
+share C − B > 0,0.2870905588,0.4893146647
+share C − B < −£5,0.45761079,0.2139523459
+share C − B > +£5,0.1117533719,0.2048636699
+top-20 % share of behavioural saving,0.6681015509,0.7786750946
