@@ -1,0 +1,2 @@
+check,mean_R_fake_gbp_per_year,ci_low,ci_high,a_ci_includes_0,abs_mean,real_mean_C_minus_B,threshold_25pct,b_below_threshold,share_of_real,verdict
+"D29 placebo-window behavioural component, ToU (added after results)",0.1315264379,-0.5935570719,0.8185964257,True,0.1315264379,-7.033533862,1.758383465,True,0.01869990825,PASS

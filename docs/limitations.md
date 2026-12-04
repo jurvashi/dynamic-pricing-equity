@@ -38,8 +38,18 @@
 - 1.0 % of event-window predictions are negative (kept, not clipped).
 - The flat-tariff false-response check (D27) passes, but it cannot fail by design. Each model uses the Std-group mean
   as an input (α = 0.01), so the Std average prediction reproduces the Std mean at every half-hour. It cannot
-  detect ToU-specific bias at event times (found in review, after the results). A check that can fail, e.g. ToU
-  models over the RQ1 placebo windows, has been proposed and not run. The RQ1 placebo failed, so all RQ2 results
-  are associations.
+  detect ToU-specific bias at event times (found in review, after the results). The RQ1 placebo failed, so all
+  RQ2 results are associations.
+- **Placebo-window check (D29, added after results; notebook 05b): PASS.** ToU models refitted without the fake
+  windows give a mean behavioural component of +£0.13 per household per year on the RQ1 fake windows
+  (95 % CI −0.59 to +0.82), 2 % of the real −£7.03. On the real windows the refitted models give −£7.05
+  (vs −£7.03), so the refit is a fair stand-in. Limits:
+  - 11 of 161 real events (late-year GMT, mostly long Low) have no fake twin, and twin dates are a median of
+    42 days (up to 355) from the real event; days are matched on clock hours, season, day type and Std demand only;
+  - the refit trains on about 6,700 half-hours per ToU household instead of about 12,500, with only about a
+    quarter of the usual training data in January and February;
+  - noisier models widen the bootstrap CI, which makes part (a) of the rule easier to pass (part (b) is unaffected);
+  - the Std refit is near zero by construction (as for D27) and is descriptive only;
+  - model-estimation error is still not in the CIs.
 - The H2a/H2c shares (84 % pay less, 16 % pay more) are per-household and contain model error. A model-free version
   (actual use at dynamic vs flat prices) gives 86 % / 14 %.

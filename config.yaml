@@ -1,4 +1,4 @@
-# Every tunable number for the pipeline lives here. See CLAUDE.md (decisions D1–D28).
+# Every tunable number for the pipeline lives here. See CLAUDE.md (decisions D1–D29).
 
 paths:
   raw_glob: data/raw/LCL-June2015v2_*.csv
@@ -70,6 +70,8 @@ rq2:
   lgbm_params: {n_estimators: 300, learning_rate: 0.05, num_leaves: 15, min_child_samples: 50, num_threads: 4, deterministic: true, force_col_wise: true}
   lgbm_switch_mae_gain: 0.05
   bootstrap_reps: 2000
+  # D29 placebo-window check (added after results): |mean fake behavioural £| must be < this share of |real C - B|
+  placebo_window_share_max: 0.25
 
 dev:
   enabled: false                 # overridden by env DEV=1
