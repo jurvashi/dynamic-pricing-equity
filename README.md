@@ -29,7 +29,12 @@ The full study plan, with hypotheses H1a–H2c, is in [docs/study_plan.md](docs/
 These come from a difference-in-differences model. It compares ToU with Std households, relative to each household's routine at the same half-hour and day type. Standard errors are clustered by household and by date.
 
 * **H1a and H1b: in line with expectations**, but as associations. The placebo failed: fake Low events gave −0.00203 kWh per half-hour, 95 % CI −0.00406 to −0.000002, p = 0.0498. Fake High events gave no difference.
-* **H1c (High-event use moved into the surrounding hours): not supported.** Summed over the 6 h before and after a High event, ToU use changes by −0.042 kWh per household per event (95 % CI −0.084 to +0.000). An event study restricted to "clean" events (no other event within 6 h) gives +0.010 (CI −0.015 to +0.035). Neither shows the saved use reappearing. Use is lower in the hours *before* Low events, which is consistent with households waiting for cheap power.
+* **H1c (High-event use moved into the surrounding hours): not supported.** Summed over the 6 h before and after a High event, ToU use changes by −0.042 kWh per household per event (95 % CI −0.084 to +0.000). An event study restricted to "clean" events (no other event within 6 h) gives +0.010 (CI −0.015 to +0.035). Neither shows the saved use reappearing.
+* **Lower use before Low events: a finding with two readings.** In the 6 h before a Low event, ToU use is 0.050 kWh per household per event below routine (95 % CI −0.071 to −0.029; all 12 half-hour bins below 0). Among clean events it is 0.030 kWh (CI −0.047 to −0.013). Two readings fit this, and the design cannot separate them:
+  1. *Anticipation / delayed use:* households hold back flexible use until the cheap period starts.
+  2. *A pre-trend:* ToU and Std households differ at those times for reasons unrelated to the coming price. If so, the same difference may also be present during Low half-hours and bias the Low estimate.
+
+  This links to the failed placebo. On fake Low events, with no price signal, ToU use was 0.0020 kWh per half-hour below Std. That is about the size of the pre-Low gap among clean events (0.0025 per half-hour; 0.0042 with all events), so reading 2 cannot be ruled out. The placebo tested the fake event half-hours, not the hours before them, so it does not decide between the readings either. We do not claim which one is right.
 
 ### RQ2: who gains, and why ([notebook 04](notebooks/04_baseline_model.ipynb), [notebook 05](notebooks/05_rq2_bills.ipynb))
 
@@ -191,6 +196,7 @@ The full running list is in [docs/limitations.md](docs/limitations.md). The most
 * **Per-household estimates are noisy.** Under pure model error (Std households), the average absolute behavioural component is £6.28 a year, close to the ToU average. Only group summaries and distributions should be read. No individual household's figure is meaningful on its own.
 * **The confidence intervals reflect household sampling only,** not the uncertainty of each household's usual-use model.
 * **The pre-set flat-tariff check (D27) could not fail by design.** The usual-use model uses the Std-group mean as an input. The informative placebo-window check (D29) was added after the results were seen.
+* **Lower use before Low events is unexplained.** It may be use delayed into the cheap period (anticipation) or a pre-trend, a ToU–Std difference unrelated to price, which the fake-Low placebo gap makes plausible. The design cannot tell them apart.
 * **The two event-study designs disagree** on use after High events and on the size of the Low response, probably because many High events are followed directly by Low events.
 * **The data contain no income or demographic information,** so the study cannot say how gains and losses differ by income or class.
 

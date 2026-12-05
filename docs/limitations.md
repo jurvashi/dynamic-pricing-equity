@@ -21,8 +21,17 @@
 - 290 of the 1,100 before-Low half-hours are themselves High-price half-hours. The lower use before Low events
   also appears among clean events, which have no such overlap.
 - The pooled "2 h or later" bin averages over events of very different lengths (High 6–48, Low 4–60 half-hours).
-- Lower use before Low events cannot be told apart from a ToU–Std difference at those clock times (the placebo
-  failed at Low-event times).
+- Lower use before Low events (−0.050 kWh over 6 h, CI −0.071 to −0.029; clean events −0.030, CI −0.047 to −0.013)
+  is reported as a finding with two readings, and we do not claim which is right:
+  - anticipation / delayed use: households hold back flexible use until the cheap period;
+  - a pre-trend: a ToU–Std difference at those times unrelated to price. If it carries into Low half-hours, β_L and
+    the during-Low bins are biased by an unknown amount.
+  The failed placebo is the link: fake Low events showed a gap of −0.0020 kWh per half-hour with no price signal,
+  about the size of the clean-design pre-Low gap (−0.0025 per half-hour; −0.0042 in the main design). The placebo
+  measured fake event half-hours, not the hours before them, so it cannot settle it. The model-based D29 check did not
+  detect a fake-Low gap (−0.00030 kWh, CI −0.00123 to +0.00064); its CI overlaps the placebo's.
+  **Future work:** estimate before-event bins around the fake Low events (a placebo event study). Not run: it would be
+  chosen after the result.
 - The full run needs the Mac awake and on power: it took 10 h of wall-clock time because the machine slept
   overnight (projected about 20 min awake).
 
