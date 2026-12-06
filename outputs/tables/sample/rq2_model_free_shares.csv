@@ -1,0 +1,3 @@
+quantity,estimate,ci_low,ci_high,unit
+"share paying less, model-free (C < flat price x actual use)",0.88,0.759,1,share
+"share paying more, model-free",0.12,0,0.241,share

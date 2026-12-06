@@ -1,0 +1,6 @@
+alpha,mean_household_mse,chosen
+0.01,0.0315160787,True
+0.1,0.03152052261,False
+1,0.03156402223,False
+10,0.03173060376,False
+100,0.03315822398,False

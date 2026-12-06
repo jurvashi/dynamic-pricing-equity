@@ -78,6 +78,16 @@ dev:
   n_households_per_group: 100
   seed: 20131
 
+# Bundled demonstration sample (data/sample/, built once by `make sample_data`); env SAMPLE=1 runs the
+# whole pipeline on it and writes every output under a `sample/` subfolder. Demonstration only.
+sample:
+  enabled: false                 # overridden by env SAMPLE=1
+  n_households_per_group: 25
+  coverage_min: 0.90
+  seed: 20131
+  raw_glob: data/sample/LCL-sample-2013.csv.gz
+  tariff_xlsx: data/sample/Tariffs.xlsx
+
 duckdb:
   threads: 8
   memory_limit: 9GB

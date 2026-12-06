@@ -16,3 +16,8 @@ __pycache__/
 outputs/*/dev/
 CLAUDE.md
 .claude/
+
+# Bundled demonstration sample (committed)
+!data/sample/
+!data/sample/**
+outputs/.sample_start

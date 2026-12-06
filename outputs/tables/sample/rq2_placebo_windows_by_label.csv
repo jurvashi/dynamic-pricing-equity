@@ -1,0 +1,24 @@
+group,quantity,estimate,ci_low,ci_high,unit
+ToU,mean R_fake (all fake-window half-hours),3.189576826,-1.664198287,8.668476381,£/yr
+ToU,mean R_fake from fake High half-hours,2.396780391,-1.42238372,6.753161041,£/yr
+ToU,mean R_fake from fake Low half-hours,0.1979415828,-0.07744055639,0.479513677,£/yr
+ToU,mean R_fake from fake Normal half-hours,0.5948548521,-0.7001439989,1.872930818,£/yr
+ToU,implied % change in fake High half-hours,2.399672981,-1.640127384,6.232576154,%
+ToU,"mean (actual - usual) per half-hour, fake High",0.005066396842,-0.003006491131,0.01427565302,kWh
+ToU,implied % change in fake Low half-hours,1.88736638,-0.8223444358,4.255719557,%
+ToU,"mean (actual - usual) per half-hour, fake Low",0.003323580826,-0.001302233193,0.008051339127,kWh
+ToU,share of households with R_fake < 0,0.4,0.24,0.6,share
+Std,mean R_fake (all fake-window half-hours),1.582309196,-2.163631625,5.386165476,£/yr
+Std,mean R_fake from fake High half-hours,1.442804174,-1.189047597,4.27440491,£/yr
+Std,mean R_fake from fake Low half-hours,-0.07104360995,-0.3928346803,0.2587446481,£/yr
+Std,mean R_fake from fake Normal half-hours,0.2105486318,-1.106427174,1.395527466,£/yr
+Std,implied % change in fake High half-hours,1.203348892,-0.960767222,3.810794477,%
+Std,"mean (actual - usual) per half-hour, fake High",0.003050574318,-0.002512622655,0.009044447351,kWh
+Std,implied % change in fake Low half-hours,-0.5467507573,-3.066529719,1.893240934,%
+Std,"mean (actual - usual) per half-hour, fake Low",-0.001193068564,-0.006597831664,0.00434662162,kWh
+Std,share of households with R_fake < 0,0.48,0.28,0.68,share
+ToU - Std,"gap in mean (actual - usual) per half-hour, fake High",0.002015822525,-0.008150994992,0.01265986574,kWh
+ToU - Std,"gap in mean (actual - usual) per half-hour, fake Low",0.00451664939,-0.002803264169,0.01176292502,kWh
+ToU - Std,gap in mean R_fake,1.607267631,-4.871097031,8.154063329,£/yr
+ToU,"mean C - B on REAL windows, refitted models (without fake windows)",-7.465061034,-14.10844206,-1.382259789,£/yr
+ToU,"mean C - B on REAL windows, notebook 05",-9.335518301,-15.45845574,-3.879965255,£/yr

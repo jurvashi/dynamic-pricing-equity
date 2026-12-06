@@ -8,6 +8,7 @@ Outputs
 from __future__ import annotations
 
 import glob
+import gzip
 from pathlib import Path
 
 import duckdb
@@ -20,10 +21,15 @@ TARIFF_LABELS = {"High", "Normal", "Low"}
 
 
 # ---------------------------------------------------------------- consumption
+def _open_raw(path: Path):
+    """Binary handle on a raw CSV; `.gz` files (the bundled sample) are decompressed on the fly."""
+    return gzip.open(path, "rb") if str(path).endswith(".gz") else open(path, "rb")
+
+
 def check_headers(paths: list[Path], expected: str) -> None:
     """Every CSV must have exactly the expected header (incl. the trailing space)."""
     for p in paths:
-        with open(p, "rb") as f:
+        with _open_raw(p) as f:
             first = f.readline().decode("utf-8").rstrip("\r\n")
         assert first == expected, f"{p.name}: unexpected header {first!r}"
 
@@ -31,7 +37,7 @@ def check_headers(paths: list[Path], expected: str) -> None:
 def count_raw_lines(path: Path, chunk: int = 1 << 26) -> int:
     """Number of data lines (excluding header), counted independently of DuckDB."""
     n_nl, last = 0, b""
-    with open(path, "rb") as f:
+    with _open_raw(path) as f:
         while block := f.read(chunk):
             n_nl += block.count(b"\n")
             last = block[-1:]

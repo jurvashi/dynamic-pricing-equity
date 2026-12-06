@@ -1,0 +1,31 @@
+feature,quintile,households,lower_edge,upper_edge,component,mean_gbp_year,ci_low,ci_high
+annual usual use,1,5,,1253,B − A,-2.759526038,-4.067883144,-0.9690224853
+annual usual use,1,5,,1253,C − B,-5.001333847,-9.177550888,-1.525471087
+annual usual use,1,5,,1253,C − A,-7.760859885,-11.53889349,-4.83161276
+annual usual use,2,5,1253,2417,B − A,-0.5125116142,-2.864177559,1.332776384
+annual usual use,2,5,1253,2417,C − B,-7.746078717,-15.87749387,0.2168290541
+annual usual use,2,5,1253,2417,C − A,-8.258590331,-16.54760825,-1.259968791
+annual usual use,3,5,2417,3198,B − A,-1.808716633,-6.634851036,2.967818765
+annual usual use,3,5,2417,3198,C − B,-12.8896748,-30.25544955,-0.6113123686
+annual usual use,3,5,2417,3198,C − A,-14.69839144,-34.83193366,-2.527526738
+annual usual use,4,5,3198,4889,B − A,0.03504643209,-12.58061041,13.65618692
+annual usual use,4,5,3198,4889,C − B,-17.43471222,-35.58031137,-4.025178465
+annual usual use,4,5,3198,4889,C − A,-17.39966579,-47.56359174,8.308431832
+annual usual use,5,5,4889,,B − A,-13.53901047,-19.82889396,-5.290189779
+annual usual use,5,5,4889,,C − B,-3.605791917,-12.72884458,7.639009356
+annual usual use,5,5,4889,,C − A,-17.14480238,-25.37875528,-6.24673746
+evening-peak share of usual use,1,5,,0.199,B − A,-5.120291154,-9.706290166,-1.181043049
+evening-peak share of usual use,1,5,,0.199,C − B,3.504924191,-0.7698575077,10.31385237
+evening-peak share of usual use,1,5,,0.199,C − A,-1.615366962,-4.211681055,1.255769707
+evening-peak share of usual use,2,5,0.199,0.214,B − A,-7.328251715,-16.64727075,0.9417780859
+evening-peak share of usual use,2,5,0.199,0.214,C − B,-9.545490935,-15.08270587,-5.139257978
+evening-peak share of usual use,2,5,0.199,0.214,C − A,-16.87374265,-24.23655901,-9.139439853
+evening-peak share of usual use,3,5,0.214,0.226,B − A,-7.534313366,-14.05996892,-2.058816936
+evening-peak share of usual use,3,5,0.214,0.226,C − B,-14.55017485,-32.13098417,-3.167340678
+evening-peak share of usual use,3,5,0.214,0.226,C − A,-22.08448822,-38.26984084,-9.077782776
+evening-peak share of usual use,4,5,0.226,0.248,B − A,-6.324673586,-13.81532297,-0.1847129726
+evening-peak share of usual use,4,5,0.226,0.248,C − B,-18.32246813,-35.04933233,-4.132897565
+evening-peak share of usual use,4,5,0.226,0.248,C − A,-24.64714172,-48.00880375,-8.297460165
+evening-peak share of usual use,5,5,0.248,,B − A,7.722811499,1.564183495,15.77077957
+evening-peak share of usual use,5,5,0.248,,C − B,-7.764381783,-13.83808019,-2.37876128
+evening-peak share of usual use,5,5,0.248,,C − A,-0.04157028485,-9.56847323,12.47668999

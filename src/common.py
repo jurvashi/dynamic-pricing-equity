@@ -19,16 +19,36 @@ def load_config(path: Path | None = None) -> dict:
         cfg = yaml.safe_load(f)
     if os.environ.get("DEV") == "1":
         cfg["dev"]["enabled"] = True
+    cfg.setdefault("sample", {"enabled": False})
+    if os.environ.get("SAMPLE") == "1":
+        cfg["sample"]["enabled"] = True
+    if cfg["sample"]["enabled"]:
+        if cfg["dev"]["enabled"]:
+            raise ValueError("SAMPLE=1 and DEV=1 cannot be combined")
+        # The bundled demonstration sample (data/sample/) replaces the raw files.
+        cfg["paths"]["raw_glob"] = cfg["sample"]["raw_glob"]
+        cfg["paths"]["tariff_xlsx"] = cfg["sample"]["tariff_xlsx"]
     return cfg
 
 
-def out_path(cfg: dict, key: str, name: str) -> Path:
-    """Output path for `name` under paths[key]; dev runs go to a `dev/` subfolder.
+def mode_dir(cfg: dict) -> str:
+    """Output subfolder for the run mode: '' (full data), 'dev' or 'sample'."""
+    if cfg.get("sample", {}).get("enabled"):
+        return "sample"
+    return "dev" if cfg["dev"]["enabled"] else ""
 
-    `interim` (the faithful raw copy) is shared between dev and full runs.
+
+def out_path(cfg: dict, key: str, name: str) -> Path:
+    """Output path for `name` under paths[key].
+
+    Dev runs go to a `dev/` subfolder; `interim` (the faithful raw copy) is shared between dev
+    and full runs. Sample runs (SAMPLE=1) put *every* key, interim included, under `sample/`,
+    so they never touch full-data files.
     """
     base = ROOT / cfg["paths"][key]
-    if cfg["dev"]["enabled"] and key != "interim":
+    if cfg.get("sample", {}).get("enabled"):
+        base = base / "sample"
+    elif cfg["dev"]["enabled"] and key != "interim":
         base = base / "dev"
     base.mkdir(parents=True, exist_ok=True)
     return base / name
@@ -104,7 +124,8 @@ class StageLog:
         print(df.to_string(index=False), flush=True)
 
     def write(self) -> Path:
-        mode = "DEV sample" if self.cfg["dev"]["enabled"] else "full data"
+        mode = {"sample": "SAMPLE (demonstration only, not the study's findings)", "dev": "DEV sample",
+                "": "full data"}[mode_dir(self.cfg)]
         head = [
             f"# Stage log: {self.stage}",
             "",

@@ -1,0 +1,18 @@
+quantity,estimate,ci_low,ci_high,unit
+"Bill A: usual use, flat price",450.5581374,344.6236938,555.497193,£/yr
+"Bill B: usual use, dynamic prices",446.8411937,340.9490143,551.2548845,£/yr
+"Bill C: actual use, dynamic prices",437.5056754,331.9656112,541.2071378,£/yr
+B − A: price-schedule effect (mean),-3.716943664,-7.281434086,-0.005526634916,£/yr
+C − B: behavioural component (mean),-9.335518301,-15.45845574,-3.879965255,£/yr
+C − A: total change (mean),-13.05246197,-20.8855362,-6.335343298,£/yr
+H2a: share paying less (C − A < 0),0.88,0.76,1,share
+"H2a: share of mean saving from the schedule, mean(B − A) / mean(C − A)",0.2847695457,0.0009789005145,0.5456692961,ratio
+share with schedule saving (B − A < 0),0.64,0.44,0.8,share
+H2b: share with behavioural saving (C − B < 0),0.84,0.68,0.96,share
+H2b: share whose behaviour raised the bill (C − B > 0),0.16,0.04,0.32,share
+H2b: share of all behavioural saving from the top 20 % of households,0.62718954,0.4615812978,0.7508190729,share
+H2c: share paying more (C − A > 0),0.12,0,0.24,share
+"H2c: among those paying more, share with behavioural saving (C − B < 0)",0.3333333333,0,1,share
+median B − A,-3.211828699,-4.975905841,0.6861921193,£/yr
+median C − B,-4.90285725,-12.51400187,-1.375505882,£/yr
+median C − A,-8.114685949,-15.73867622,-3.8640192,£/yr
