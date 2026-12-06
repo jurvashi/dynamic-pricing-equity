@@ -1,4 +1,4 @@
-# Every tunable number for the pipeline lives here. See CLAUDE.md (decisions D1–D32).
+# Every tunable number for the pipeline lives here. Decisions D1–D32 are listed in report.ipynb, section 5.8.
 
 paths:
   raw_glob: data/raw/LCL-June2015v2_*.csv

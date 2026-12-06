@@ -1,7 +1,7 @@
 # Limitations and future work (running list for the README)
 
 ## RQ1 difference-in-differences (`notebooks/02_rq1_did.ipynb`)
-- The pre-registered placebo (D16) failed: the fake-Low 95 % CI is −0.00406 to −0.000002 kWh (p = 0.0498).
+- The placebo (D16), with its pass rule fixed before the results, failed: the fake-Low 95 % CI is −0.00406 to −0.000002 kWh (p = 0.0498).
   β_H and β_L are therefore reported as associations, not causal effects.
 - Households opted in to the dynamic tariff, so the results describe opted-in households (London, 2013).
 - β is not net energy saved: use shifted to other hours is not netted out (see the event study).
@@ -29,7 +29,7 @@
   The failed placebo is the link: fake Low events showed a gap of −0.0020 kWh per half-hour with no price signal,
   about the size of the clean-design pre-Low gap (−0.0025 per half-hour; −0.0042 in the main design). The placebo
   measured fake event half-hours, not the hours before them, so it cannot settle it. The model-based D29 check did not
-  detect a fake-Low gap (−0.00030 kWh, CI −0.00123 to +0.00064); its CI overlaps the placebo's.
+  detect a fake-Low gap (−0.00030 kWh, CI −0.00123 to +0.00063); its CI overlaps the placebo's.
   **Future work:** estimate before-event bins around the fake Low events (a placebo event study). Not run: it would be
   chosen after the result.
 - The full run needs the Mac awake and on power: it took 10 h of wall-clock time because the machine slept
