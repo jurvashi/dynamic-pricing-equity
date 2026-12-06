@@ -1,7 +1,7 @@
 # Stage log: ingest
 
-- Run: 2026-12-05T19:57:39 (SAMPLE (demonstration only, not the study's findings))
-- Runtime: 2 s
+- Run: 2026-12-05T20:09:13 (SAMPLE (demonstration only, not the study's findings))
+- Runtime: 3 s
 
 ## Consumption CSVs
 

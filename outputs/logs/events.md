@@ -1,6 +1,6 @@
 # Stage log: events
 
-- Run: 2026-12-03T11:34:54 (full data)
+- Run: 2026-12-05T20:23:14 (full data)
 - Runtime: 9 s
 
 ## Events
@@ -51,4 +51,6 @@
 | Low | True | post | 4,068 |
 | Low | True | pre | 4,068 |
 
+- **window hours**: 6
+- **event-window half-hours (union)**: 5,040
 - Outputs: `events.parquet`, `control_days.parquet`, `window_slots.parquet` (slot level; join to panel on ts_start_utc).

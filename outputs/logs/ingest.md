@@ -1,7 +1,7 @@
 # Stage log: ingest
 
-- Run: 2026-12-02T12:49:21 (full data)
-- Runtime: 68 s
+- Run: 2026-12-05T20:15:50 (full data)
+- Runtime: 72 s
 
 ## Consumption CSVs
 

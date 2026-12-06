@@ -12,9 +12,10 @@ NB_RUN = .venv/bin/jupyter nbconvert --to notebook --execute --ExecutePreprocess
 	$(if $(filter 1,$(SAMPLE)),--output-dir outputs/notebooks/sample,$(if $(filter 1,$(DEV)),--output-dir outputs/notebooks/dev,--inplace))
 export DEV SAMPLE
 
-STAGES := ingest clean events placebo eda rq1_did rq1_es baseline rq2_bills rq2_placebo events_w3 robustness figures
+# preprocessing = notebooks/00_preprocessing.ipynb, which runs and documents ingest, clean, events, placebo, events_w3
+STAGES := preprocessing eda rq1_did rq1_es baseline rq2_bills rq2_placebo robustness figures report
 
-.PHONY: all sample sample_data test ingest clean events placebo eda rq1_did rq1_es baseline rq2_bills rq2_placebo figures events_w3 robustness
+.PHONY: all sample sample_data preprocessing report pdf test ingest clean events placebo eda rq1_did rq1_es baseline rq2_bills rq2_placebo figures events_w3 robustness
 
 all: test $(STAGES)
 
@@ -23,6 +24,18 @@ sample:
 	@date +%s > outputs/.sample_start
 	$(MAKE) SAMPLE=1 test $(STAGES)
 	@echo "make sample: finished in $$(( $$(date +%s) - $$(cat outputs/.sample_start) )) s. Demonstration only; not the study's findings."
+
+# PDFs of the report and every notebook, with their committed outputs (HTML via nbconvert, then headless Chrome).
+CHROME ?= /Applications/Google Chrome.app/Contents/MacOS/Google Chrome
+NOTEBOOKS := report.ipynb $(sort $(wildcard notebooks/*.ipynb))
+pdf:
+	mkdir -p pdf/html
+	for nb in $(NOTEBOOKS); do \
+		name=$$(basename $$nb .ipynb); \
+		.venv/bin/jupyter nbconvert --to html --output-dir pdf/html --output $$name $$nb && \
+		"$(CHROME)" --headless=new --disable-gpu --no-pdf-header-footer --run-all-compositor-stages-before-draw \
+			--virtual-time-budget=20000 --print-to-pdf="$(CURDIR)/pdf/$$name.pdf" "file://$(CURDIR)/pdf/html/$$name.html" || exit 1; \
+	done
 
 # Build data/sample/ from the full raw files (run once; needs the full-data households table).
 sample_data:
@@ -42,6 +55,12 @@ events:
 
 placebo:
 	$(PY) -m src.placebo
+
+report:
+	$(NB_RUN) report.ipynb
+
+preprocessing:
+	$(NB_RUN) notebooks/00_preprocessing.ipynb
 
 eda:
 	$(NB_RUN) notebooks/01_eda.ipynb
