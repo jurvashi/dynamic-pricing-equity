@@ -1,22 +1,24 @@
-# One command reproduces everything from the raw files:  make all
+# One command reproduces everything from the raw files:  make all   (re-fits the event study, RUN_EVENT_STUDY=1)
+# Report only, loading the saved event-study fit (~20 min faster):  make report   (RUN_EVENT_STUDY=1 make report re-fits it)
 # Dev run on the 200-household sample (writes to */dev/):  DEV=1 make clean events eda
 # Demonstration run on the bundled 50-household sample in data/sample/ (writes to */sample/):  make sample
 #   Sample results are for demonstration only; they are NOT the study's findings.
 # Note: `clean` is the data-cleaning STAGE (study plan 5.2), not a target that deletes outputs.
 
 PY := .venv/bin/python
-# Analysis stages are self-contained notebooks, executed in place (full data) or into
+# Preprocessing and EDA are helper notebooks; all analysis code is in report.ipynb. Notebooks are executed in place (full data) or into
 # outputs/notebooks/dev/ (DEV=1) / outputs/notebooks/sample/ (SAMPLE=1), so the committed
 # notebooks always show full-data results.
 NB_RUN = .venv/bin/jupyter nbconvert --to notebook --execute --ExecutePreprocessor.timeout=-1 \
 	$(if $(filter 1,$(SAMPLE)),--output-dir outputs/notebooks/sample,$(if $(filter 1,$(DEV)),--output-dir outputs/notebooks/dev,--inplace))
-export DEV SAMPLE
+export DEV SAMPLE RUN_EVENT_STUDY
 
 # preprocessing = notebooks/00_preprocessing.ipynb, which runs and documents ingest, clean, events, placebo, events_w3
-STAGES := preprocessing eda rq1_did rq1_es baseline rq2_bills rq2_placebo robustness figures report
+STAGES := preprocessing eda report
 
-.PHONY: all sample sample_data preprocessing report pdf test ingest clean events placebo eda rq1_did rq1_es baseline rq2_bills rq2_placebo figures events_w3 robustness
+.PHONY: all sample sample_data preprocessing report pdf test ingest clean events placebo eda events_w3
 
+all: RUN_EVENT_STUDY = 1
 all: test $(STAGES)
 
 # Whole pipeline on data/sample/ (50 households, 2013). Every output goes to a sample/ subfolder.
@@ -66,26 +68,5 @@ preprocessing:
 eda:
 	$(NB_RUN) notebooks/01_eda.ipynb
 
-rq1_did:
-	$(NB_RUN) notebooks/02_rq1_did.ipynb
-
-rq1_es:
-	$(NB_RUN) notebooks/03_rq1_eventstudy.ipynb
-
-baseline:
-	$(NB_RUN) notebooks/04_baseline_model.ipynb
-
-rq2_bills:
-	$(NB_RUN) notebooks/05_rq2_bills.ipynb
-
-rq2_placebo:
-	$(NB_RUN) notebooks/05b_rq2_placebo_windows.ipynb
-
-figures:
-	$(NB_RUN) notebooks/07_figures.ipynb
-
 events_w3:
 	$(PY) -m src.events --window-hours 3
-
-robustness:
-	$(NB_RUN) notebooks/06_robustness.ipynb

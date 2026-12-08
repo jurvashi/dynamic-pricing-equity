@@ -1,7 +1,7 @@
 # Stage log: figures (study plan 5.7)
 
-- Run: 2026-12-07T12:31:04 (full data)
-- Produced by `notebooks/07_figures.ipynb`; redraws saved results from notebooks 03 and 05, no new estimation
+- Run: 2026-12-07T21:36:29 (full data)
+- Produced by `report.ipynb` §6.3 and §6.4 (formerly `notebooks/07_figures.ipynb`); redraws saved results from §6.2–6.4, no new estimation
 - Households: 1,038 ToU (figures 2-3), 4,071 Std (reference outline in figure 2)
 - Outputs: fig1_event_study.png, fig1b_event_study_clean.png, figA_rq1_headline.png, figB_rq1_event_phases.png, fig2_bill_distributions.png, fig3_components_scatter.png, fig4_rq2_average_split.png, fig5_rq2_evening_peak.png
 

@@ -1,7 +1,7 @@
 # Stage log: rq2_placebo_windows (D29, ADDED AFTER RESULTS)
 
-- Run: 2026-12-04T13:21:10 (full data)
-- Produced by `notebooks/05b_rq2_placebo_windows.ipynb` (self-contained); runtime 344 s; peak memory 3.3 GB
+- Run: 2026-12-07T21:36:25 (full data)
+- Produced by `report.ipynb` §6.4 (formerly `notebooks/05b_rq2_placebo_windows.ipynb`); runtime 237 s; peak memory of the report kernel so far 11.7 GB
 - Households: 1,038 ToU (rule), 4,071 Std (descriptive), coverage >= 90%
 - Fake-window half-hours: 5,814 (High 740, Low 1,474, Normal 3,600); real-window half-hours: 5,040
 - Ridge refit with alpha = 0.01 (notebook 04), trained on Normal half-hours outside real AND fake windows; 29,667,585 fake-window predictions

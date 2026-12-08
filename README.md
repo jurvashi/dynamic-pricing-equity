@@ -17,7 +17,7 @@ Dynamic electricity tariffs reward households that can move their use and may co
 
 **Sample:** 2013, households with at least 90 % of the year's half-hours recorded. That is 1,038 ToU households and 4,071 flat-tariff ("Std") households, 72–89 M half-hourly readings depending on the analysis.
 
-### RQ1: do ToU households respond to price events? ([notebook 02](notebooks/02_rq1_did.ipynb), [notebook 03](notebooks/03_rq1_eventstudy.ipynb))
+### RQ1: do ToU households respond to price events? (report §6.2–6.3)
 
 | Hypothesis | Result |
 |---|---|
@@ -27,7 +27,7 @@ Dynamic electricity tariffs reward households that can move their use and may co
 
 The placebo test failed narrowly (fake Low events: −0.00203 kWh per half-hour, p = 0.0498), so these are associations. ToU use is also lower in the 6 h before Low events (−0.050 kWh, CI −0.071 to −0.029). This could be anticipation (holding use back for the cheap period) or a pre-trend; the design cannot tell which.
 
-### RQ2: who gains on the dynamic tariff? ([notebook 04](notebooks/04_baseline_model.ipynb), [notebook 05](notebooks/05_rq2_bills.ipynb))
+### RQ2: who gains on the dynamic tariff? (report §6.4)
 
 Each ToU household's bill change is split into a **price-schedule effect** (usual use at dynamic vs flat prices, B − A) and a **behavioural component** (actual vs usual use at dynamic prices, C − B).
 
@@ -39,7 +39,7 @@ Each ToU household's bill change is split into a **price-schedule effect** (usua
 
 A placebo-window check (added after results) found no sign that the behavioural component is model bias: +£0.13 (CI −0.59 to +0.82).
 
-**Robustness** ([notebook 06](notebooks/06_robustness.ipynb)): all headline estimates keep their sign and significance with 80 % or 95 % coverage and with a ±3 h event window.
+**Robustness** (report §6.5): all headline estimates keep their sign and significance with 80 % or 95 % coverage and with a ±3 h event window.
 
 ---
 
@@ -52,7 +52,7 @@ There are two ways to run the code.
 | Input | 168 raw CSV files + `Tariffs.xlsx`, downloaded to `data/raw/` (about 8 GB) | `data/sample/` in this repo: 50 households (25 ToU, 25 Std), 2013, 3.8 MB |
 | Command | `make all` | `make sample` |
 | Runtime | about 1.5 h with the machine awake | about 10 min |
-| Memory | about 12 GB RAM (peak 11.5 GB); a 16 GB machine is enough | about 1 GB |
+| Memory | about 12 GB RAM (peak 11.8 GB); a 16 GB machine is enough | about 1 GB |
 | Outputs | `outputs/{tables,figures,logs}/`, notebooks executed in place | the same folders with a `sample/` subfolder; nothing full-data is overwritten |
 
 > **Sample results are for demonstration only and are not the study's findings.** With 25 households per group the estimates are very noisy, and checks can come out differently (for example, the RQ1 placebo passes on the sample but fails on the full data). See [data/sample/README.md](data/sample/README.md).
@@ -79,17 +79,13 @@ There are two ways to run the code.
    | `test` | pytest for `src/` | seconds | small |
    | `preprocessing` | [00_preprocessing.ipynb](notebooks/00_preprocessing.ipynb) runs and documents the `src/` modules: ingest, clean, events, placebo, ±3 h events | about 13 min | DuckDB limit 9 GB |
    | `eda` | [01_eda.ipynb](notebooks/01_eda.ipynb) | under 1 min | small |
-   | `rq1_did` | [02_rq1_did.ipynb](notebooks/02_rq1_did.ipynb) | about 14 min | 11.5 GB |
-   | `rq1_es` | [03_rq1_eventstudy.ipynb](notebooks/03_rq1_eventstudy.ipynb) | about 20 min awake* | 9.6 GB |
-   | `baseline` | [04_baseline_model.ipynb](notebooks/04_baseline_model.ipynb) | about 10 min | 3.1 GB |
-   | `rq2_bills` | [05_rq2_bills.ipynb](notebooks/05_rq2_bills.ipynb) | about 1 min | 2.3 GB |
-   | `rq2_placebo` | [05b_rq2_placebo_windows.ipynb](notebooks/05b_rq2_placebo_windows.ipynb) | about 6 min | 3.3 GB |
-   | `robustness` | [06_robustness.ipynb](notebooks/06_robustness.ipynb) | about 18 min | 11.0 GB |
-   | `figures` | [07_figures.ipynb](notebooks/07_figures.ipynb) | seconds | small |
+   | `report` | [report.ipynb](report.ipynb): the written study **and all analysis code**: DiD and placebo (§6.2), event study (§6.3), usual-use model, bills and placebo-window check (§6.4), robustness (§6.5), all figures | about 42 min (+ about 20 min to re-fit the event study) | 11.8 GB |
 
-   \*The committed event-study run took 10 h of wall-clock time because the machine slept. Keep it awake.
+   `make all` re-fits the event study inside the report (`RUN_EVENT_STUDY=1`, about 20 min more with the machine awake; the
+   committed fit once took 10 h of wall-clock time because the machine slept). `make report` on its own loads the saved
+   event-study fit and re-runs everything else.
 
-   [report.ipynb](report.ipynb) only reads the outputs, so it runs in seconds (`SAMPLE=1` makes it read the sample outputs). PDFs of the report and every notebook are in [pdf/](pdf/) (`make pdf`).
+   PDFs of the report and the two helper notebooks are in [pdf/](pdf/) (`make pdf`).
 4. **Development run.** `DEV=1 make …` uses a fixed 200-household subset of the full data and writes to `*/dev/` folders.
 
 Every tunable number (prices, thresholds, windows, seeds) is in [config.yaml](config.yaml). Derived data (`data/interim/`, `data/processed/`) are not committed.
@@ -97,12 +93,12 @@ Every tunable number (prices, thresholds, windows, seeds) is in [config.yaml](co
 ### Layout
 
 ```
-report.ipynb  the main report (loads results from outputs/)
-notebooks/    00_preprocessing (helper notebook for src/), then one self-contained notebook per analysis stage
+report.ipynb  the main report: written study plus all analysis code
+notebooks/    two helper notebooks: 00_preprocessing (runs and documents src/) and 01_eda
 src/          data processing (ingest, clean, events, placebo, sample), tested by tests/
 data/sample/  50-household demonstration sample (CC BY 4.0)
 outputs/      tables/, figures/, logs/ (full data); */sample/ holds the sample run's outputs
-pdf/          PDFs of the report and all notebooks
+pdf/          PDFs of the report and the two helper notebooks
 docs/         study plan and the running list of limitations
 config.yaml   every tunable number
 Makefile      `make all` (full data) and `make sample` (demonstration)

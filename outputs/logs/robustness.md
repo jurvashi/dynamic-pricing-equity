@@ -1,7 +1,7 @@
 # Stage log: robustness (study plan 5.6; D30-D32)
 
-- Run: 2026-12-04T14:32:00 (full data)
-- Produced by `notebooks/06_robustness.ipynb` (self-contained); runtime 1,060 s; peak memory 11.0 GB
+- Run: 2026-12-07T21:51:09 (full data)
+- Produced by `report.ipynb` §6.5 (formerly `notebooks/06_robustness.ipynb`); runtime 879 s; peak memory of the report kernel so far 11.8 GB
 - Variants: cov80 (coverage 0.8, window ±6 h), cov95 (coverage 0.95, window ±6 h), win3 (coverage 0.9, window ±3 h)
 - Fixed: DiD spec and two-way clustering; ridge alpha = 0.01 (notebook 04); D26 scaling; bootstrap 2,000 draws (seed 20131)
 - D31 holds in 27 of 27 (quantity, variant) cells
@@ -10,9 +10,9 @@
 
 | variant   |   coverage |   window_hours |   DiD rows |   DiD households |   ToU households |   Std households |   event-window half-hours |   predicted ToU window half-hours |   DiD seconds |   total seconds |
 |:----------|-----------:|---------------:|-----------:|-----------------:|-----------------:|-----------------:|--------------------------:|----------------------------------:|--------------:|----------------:|
-| cov80     |       0.8  |              6 |   72891106 |             5184 |             1046 |             4138 |                      5040 |                           5257873 |           345 |             388 |
-| cov95     |       0.95 |              6 |   71413057 |             5066 |             1032 |             4034 |                      5040 |                           5197877 |           330 |             379 |
-| win3      |       0.9  |              3 |   62643423 |             5109 |             1038 |             4071 |                      3762 |                           3900168 |           246 |             290 |
+| cov80     |       0.8  |              6 |   72891106 |             5184 |             1046 |             4138 |                      5040 |                           5257873 |           279 |             326 |
+| cov95     |       0.95 |              6 |   71413057 |             5066 |             1032 |             4034 |                      5040 |                           5197877 |           272 |             314 |
+| win3      |       0.9  |              3 |   62643423 |             5109 |             1038 |             4071 |                      3762 |                           3900168 |           195 |             237 |
 
 ## Estimates by variant (main = notebooks 02/05)
 
