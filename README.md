@@ -7,9 +7,9 @@ Household responses to price events and their bill consequences in the Low Carbo
 
 Dynamic electricity tariffs reward households that can move their use and may cost those that cannot. Using half-hourly smart-meter data from the Low Carbon London trial (2013; 1,038 dynamic-tariff and 4,071 flat-tariff households), I ask how dynamic-tariff households changed their use during price events, and what that meant for their bills. A difference-in-differences model, comparing each household with its own routine and with flat-tariff households, finds use 6.5 % lower during High-price and 5.8 % higher during Low-price half-hours. A placebo test with a pass rule fixed in advance failed narrowly, so these are associations, not causal effects. There is no evidence that the High-price reduction reappeared in the six hours around events. Using a per-household model of usual use to split each bill change, 84 % of dynamic-tariff households paid less than on the flat tariff, on average £13.14 a year: £6.10 from the price schedule itself and £7.03 from the behavioural component. Households whose usual use falls heavily in the evening peak gained least; on average, the schedule alone raised their bill. The main estimates keep their sign and significance under 80 % and 95 % coverage rules and a ±3 h event window.
 
-**Main report:** [report.ipynb](report.ipynb) ([PDF](pdf/report.pdf)). It contains the full write-up (introduction, background, research questions, data and licence, methods with every change from the [study plan](docs/study_plan.md), findings, discussion, conclusion and references) and loads every table and figure from `outputs/`.
+**Main report:** [report.ipynb](report.ipynb) ([PDF](pdf/report.pdf))
 
-> **All results are associations, not causal effects.** Households chose to join the dynamic tariff, and the RQ1 placebo test, whose pass rule was fixed in advance, failed (fake Low-price events showed a small but significant ToU–Std difference). Read every number below as "ToU households used / paid … at these times", not "the tariff caused …".
+> **All results are associations, not causal effects.** Households chose to join the dynamic tariff, and the RQ1 placebo test, whose pass rule was fixed in advance, failed (fake Low-price events showed a small but significant ToU–Std difference).
 
 ---
 
@@ -17,77 +17,29 @@ Dynamic electricity tariffs reward households that can move their use and may co
 
 **Sample:** 2013, households with at least 90 % of the year's half-hours recorded. That is 1,038 ToU households and 4,071 flat-tariff ("Std") households, 72–89 M half-hourly readings depending on the analysis.
 
-### RQ1: response to price events ([notebook 02](notebooks/02_rq1_did.ipynb), [notebook 03](notebooks/03_rq1_eventstudy.ipynb))
+### RQ1: do ToU households respond to price events? ([notebook 02](notebooks/02_rq1_did.ipynb), [notebook 03](notebooks/03_rq1_eventstudy.ipynb))
 
-| | Change in ToU use vs usual (95 % CI) | Earlier estimate (Bañales et al., 2026) |
-|---|---|---|
-| High-price half-hours (67.20 p/kWh) | **−6.5 %** (−7.7 to −5.3) | −4.6 % |
-| Low-price half-hours (3.99 p/kWh) | **+5.8 %** (+4.1 to +7.7) | +5.7 % |
-
-These come from a difference-in-differences model. It compares ToU with Std households, relative to each household's routine at the same half-hour and day type. Standard errors are clustered by household and by date.
-
-* **H1a and H1b: in line with expectations**, but as associations. The placebo failed: fake Low events gave −0.00203 kWh per half-hour, 95 % CI −0.00406 to −0.000002, p = 0.0498. Fake High events gave no difference.
-* **H1c (High-event use moved into the surrounding hours): not supported.** Summed over the 6 h before and after a High event, ToU use changes by −0.042 kWh per household per event (95 % CI −0.084 to +0.000). An event study restricted to "clean" events (no other event within 6 h) gives +0.010 (CI −0.015 to +0.035). Neither gives evidence that the saved use reappears; the clean-event CI still allows up to about a fifth of the during-event reduction (−0.164 kWh) to be shifted.
-* **Lower use before Low events: a finding with two readings.** In the 6 h before a Low event, ToU use is 0.050 kWh per household per event below routine (95 % CI −0.071 to −0.029; all 12 half-hour bins below 0). Among clean events it is 0.030 kWh (CI −0.047 to −0.013). Two readings fit this, and the design cannot separate them:
-  1. *Anticipation / delayed use:* households hold back flexible use until the cheap period starts.
-  2. *A pre-trend:* ToU and Std households differ at those times for reasons unrelated to the coming price. If so, the same difference may also be present during Low half-hours and bias the Low estimate.
-
-  This links to the failed placebo. On fake Low events, with no price signal, ToU use was 0.0020 kWh per half-hour below Std. That is about the size of the pre-Low gap among clean events (0.0025 per half-hour; 0.0042 with all events), so reading 2 cannot be ruled out. The placebo tested the fake event half-hours, not the hours before them, so it does not decide between the readings either. We do not claim which one is right.
-
-### RQ2: who gains, and why ([notebook 04](notebooks/04_baseline_model.ipynb), [notebook 05](notebooks/05_rq2_bills.ipynb))
-
-Three bills per ToU household, over exactly the same half-hours:
-* **A** = usual use at the flat price (14.228 p/kWh);
-* **B** = usual use at dynamic prices;
-* **C** = actual use at dynamic prices.
-
-"Usual use" is predicted by a per-household ridge regression trained on Normal-price half-hours away from any event. It is used only inside the ±6 h windows around price events; everywhere else usual use equals actual use.
-
-| £ per ToU household per year | Mean (95 % household-bootstrap CI) |
+| Hypothesis | Result |
 |---|---|
-| Bill A (flat tariff, usual use) | £488.51 |
-| **B − A: price-schedule effect** | **−£6.10** (−6.91 to −5.32) |
-| **C − B: behavioural component** | **−£7.03** (−7.95 to −6.13) |
-| **C − A: total change** | **−£13.14** (−14.37 to −11.97) |
+| **H1a.** Less use during High-price half-hours | **Supported (association):** −6.5 % (95 % CI −7.7 to −5.3); Bañales et al. found −4.6 % |
+| **H1b.** More use during Low-price half-hours | **Supported (association):** +5.8 % (+4.1 to +7.7); Bañales et al. found +5.7 % |
+| **H1c.** High-price use moves to the hours just before and after | **Not supported:** −0.042 kWh per household per event over the ±6 h (CI −0.084 to +0.000); clean events +0.010 (−0.015 to +0.035) |
 
-* **H2a: partly supported.** 84 % of ToU households pay less (86 % by a model-free check). But the price schedule accounts for only 46 % of the average saving (CI 42–51 %), not "most" of it.
-* **H2b: not supported as stated.** Measured against the saving, the behavioural component is not small: it is about half of it (though only about 1.4 % of bill A). 71 % of households have a behavioural saving. That saving is no more concentrated than model noise alone would produce: the top 20 % of households hold 67 % of it, against 78 % when the same calculation is run on Std households. The 29 % whose behavioural component raised their bill cannot be told apart from noise (49 % of Std households show the same).
-* **H2c: inconclusive.** 16 % of ToU households pay more. Of these, 69 % have a usual routine that suits the dynamic prices poorly (B − A > 0), and 28 % show a behavioural saving, so the literal H2c pattern fits about 5 % of ToU households. Per-household behavioural components are dominated by noise (51 % of Std households show a "saving" under noise alone), so H2c cannot be tested household by household.
-* **Agreement with RQ1.** The usual-use model implies −6.2 % in High and +6.7 % in Low half-hours. Both lie inside the RQ1 CIs.
-* **Is the behavioural component model bias?** A placebo-window check applies the same model to fake event windows where no price signal was sent. It gives +£0.13 (CI −0.59 to +0.82), 2 % of the real value (PASS): no evidence of a model bias larger than about £0.8 a year at event-like times. This check was added after the results were seen, with its pass rule written down first ([notebook 05b](notebooks/05b_rq2_placebo_windows.ipynb)).
+The placebo test failed narrowly (fake Low events: −0.00203 kWh per half-hour, p = 0.0498), so these are associations. ToU use is also lower in the 6 h before Low events (−0.050 kWh, CI −0.071 to −0.029). This could be anticipation (holding use back for the cheap period) or a pre-trend; the design cannot tell which.
 
-### The three figures ([notebook 07](notebooks/07_figures.ipynb))
+### RQ2: who gains on the dynamic tariff? ([notebook 04](notebooks/04_baseline_model.ipynb), [notebook 05](notebooks/05_rq2_bills.ipynb))
 
-| | |
+Each ToU household's bill change is split into a **price-schedule effect** (usual use at dynamic vs flat prices, B − A) and a **behavioural component** (actual vs usual use at dynamic prices, C − B).
+
+| Hypothesis | Result (£ per household per year, 95 % CI) |
 |---|---|
-| ![Event study](outputs/figures/fig1_event_study.png) | **Figure 1.** ToU use before, during and after High and Low events. |
-| ![Bill distributions](outputs/figures/fig2_bill_distributions.png) | **Figure 2.** Spread of B − A, C − B and C − A across ToU households. Std households show the spread due to model noise. |
-| ![Routine vs response](outputs/figures/fig3_components_scatter.png) | **Figure 3.** Each ToU household's behavioural component against its price-schedule effect, with quadrant shares. |
+| **H2a.** Most pay less, mostly because of the price schedule | **Partly supported:** 84 % pay less, on average −£13.14 (−14.37 to −11.97). But the schedule (−£6.10) is only 46 % of the saving. |
+| **H2b.** Behavioural savings are small and concentrated in a few households | **Not supported:** −£7.03 (−7.95 to −6.13), about half the saving, and no more concentrated than model noise. |
+| **H2c.** Some households lose despite responding, because their routine falls in High-price times | **Inconclusive:** 16 % pay more, but per-household behavioural components are too noisy to test this. |
 
-### Robustness ([notebook 06](notebooks/06_robustness.ipynb))
+A placebo-window check (added after results) found no sign that the behavioural component is model bias: +£0.13 (CI −0.59 to +0.82).
 
-The study plan (§5.6) lists five robustness checks. This project runs two of them:
-* **coverage thresholds of 80 % and 95 %**, instead of 90 %;
-* **a ±3 h event window**, instead of ±6 h.
-
-Each variant changes one choice and re-runs the RQ1 difference-in-differences and the RQ2 bill decomposition, with everything else fixed. The rule, set before running, is that a result **holds** if it keeps its sign and its 95 % CI excludes 0.
-
-**The headline estimates keep their sign and significance under all three variants.** That means all 15 informative checks: β_H, β_L, and mean B − A, C − B and C − A in each variant. The other 12 cells of the 27 either repeat β in % or are shares that could hardly have a CI that includes 0. The coverage variants change only 0.8–1.5 % of households, so they are weak tests.
-
-| | main | 80 % coverage | 95 % coverage | ±3 h window |
-|---|---|---|---|---|
-| High-price change in use | −6.5 % | −6.5 % | −6.5 % | −6.3 % |
-| Low-price change in use | +5.8 % | +5.8 % | +5.9 % | +6.1 % |
-| B − A / C − B / C − A, £/yr | −6.10 / −7.03 / −13.14 | −6.09 / −7.09 / −13.18 | −6.07 / −7.07 / −13.13 | −6.09 / −6.81 / −12.90 |
-| share paying less | 84 % | 84 % | 84 % | 84 % |
-
-With ±3 h windows, the behavioural component is 97 % of its ±6 h value. That variant also changes the usual-use model's training hours and the control days, so this shows the result survives a narrower window, not exactly where the behaviour sits.
-
-The other checks are **future work**:
-* leaving out one event at a time;
-* using log kWh as the outcome.
-
-Fake event dates (the placebo test) were run as part of RQ1 (failed) and RQ2 (passed), as reported above. The robustness checks do not change the "associations" reading: they vary the sample and the window, not the fact that households chose the tariff.
+**Robustness** ([notebook 06](notebooks/06_robustness.ipynb)): all headline estimates keep their sign and significance with 80 % or 95 % coverage and with a ±3 h event window.
 
 ---
 
@@ -181,17 +133,15 @@ The full raw data are not redistributed here; download them from the dataset pag
 
 ## Cleaning and alignment decisions
 
-Every decision is logged with counts in `outputs/logs/clean.md` and `outputs/logs/events.md`.
+All counts are logged in `outputs/logs/clean.md` and `outputs/logs/events.md`.
 
-| Issue in the raw files | Decision |
-|---|---|
-| 5,560 readings are the text `Null`, each at an off-grid timestamp (e.g. 12:32:41) | Dropped and logged. These are the only off-grid timestamps. |
-| 115,453 exact duplicate (household, timestamp) rows, always with the same kWh | One copy kept, the rest logged. A duplicate key with conflicting values would be dropped entirely; none occur. |
-| Zero readings (2.0 M overall) and high values (maximum 10.76 kWh per half-hour) | **Kept**, including mostly-zero households, and counted in the log. Only `Null`, non-numeric, negative and off-grid readings are dropped. |
-| Missing readings | **Never imputed.** A household enters the main sample if at least 90 % of 2013's 17,520 half-hours are present. That keeps 1,038 of 1,117 ToU and 4,071 of 4,411 Std households with 2013 data. |
-| **Clock mismatch** between consumption and tariff files | Consumption timestamps are UTC and mark the *end* of the half-hour. Tariff timestamps are London local time and mark the *start*. A naive join would put every summer event one hour off. Each reading is mapped to the interval [ts − 30 min, ts), converted to local time, and then joined. The alignment is checked at every event edge: a first, pre-set version failed one of 8 type × season × edge cells (High, summer, end; the same drop appears on control days); a control-adjusted version, adopted after that failure, passes in all 8. Both are reported in `01_eda`. |
-| Daylight-saving days (31 Mar, 27 Oct 2013) | Both are entirely Normal-price. Readings are mapped by local wall-clock time, never used as control days, and tested in pytest. |
-| Bills | A, B and C are computed over exactly the same half-hours for each household (asserted), then scaled to a full year. |
+* **`Null` readings** (5,560, all at off-grid timestamps): dropped.
+* **Exact duplicates** (115,453 rows): one copy kept.
+* **Zeros and high values** (up to 10.76 kWh per half-hour): kept. Only `Null`, non-numeric, negative and off-grid readings are dropped.
+* **Missing readings:** never imputed. The main sample needs ≥ 90 % of 2013's half-hours: 1,038 of 1,117 ToU and 4,071 of 4,411 Std households.
+* **Clock mismatch:** consumption timestamps are UTC and mark the end of the half-hour; tariff timestamps are London local time and mark the start. Each reading is shifted to its interval start and converted to local time before joining, so summer events are not one hour off. The alignment check at event edges failed one of 8 cells in its first, pre-set version; a control-adjusted version, adopted after that failure, passes all 8 (both in `01_eda`).
+* **Daylight-saving days** (31 Mar, 27 Oct): entirely Normal-price, mapped by local time, never used as control days.
+* **Bills:** A, B and C use exactly the same half-hours per household, scaled to a full year.
 
 **Main design choices** (the notebooks label them D1–D32):
 * **Event:** a run of consecutive High (or Low) half-hours. Window: event ± 6 h.
@@ -204,15 +154,10 @@ Every decision is logged with counts in `outputs/logs/clean.md` and `outputs/log
 
 ## Limitations
 
-The full running list is in [docs/limitations.md](docs/limitations.md). The most important points:
+The full running list is in [docs/limitations.md](docs/limitations.md). The three most important:
 
 * **Associations, not causation.** Households opted in, and the RQ1 placebo failed (by a narrow margin, at Low-event times). Results describe opted-in London households in 2013. They may not transfer to a mandatory tariff or to today's prices.
-* **The behavioural component only covers ±6 h around events.** Use moved further away (e.g. to the next day), and any effect of simply being on the tariff, are not captured.
 * **Per-household estimates are noisy.** Under pure model error (Std households), the average absolute behavioural component is £6.28 a year, about 60 % of the ToU average absolute value (£10.35). Only group summaries and distributions should be read. No individual household's figure is meaningful on its own.
-* **The confidence intervals reflect household sampling only,** not the uncertainty of each household's usual-use model.
-* **The pre-set flat-tariff check (D27) could not fail by design.** The usual-use model uses the Std-group mean as an input. The informative placebo-window check (D29) was added after the results were seen.
-* **Lower use before Low events is unexplained.** It may be use delayed into the cheap period (anticipation) or a pre-trend, a ToU–Std difference unrelated to price, The fake-Low placebo gap keeps the second reading open, but smaller fake-Low gaps that are not significant appear in the D17 placebo and the D29 check. The design cannot tell them apart.
-* **The two event-study designs disagree** on use after High events and on the size of the Low response, probably because many High events are followed directly by Low events.
 * **The data contain no income or demographic information,** so the study cannot say how gains and losses differ by income or class.
 
 ---
