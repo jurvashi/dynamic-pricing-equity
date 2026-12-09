@@ -1,7 +1,7 @@
 # Stage log: baseline_model
 
-- Run: 2026-12-07T21:31:33 (full data)
-- Produced by `report.ipynb` §6.4 (formerly `notebooks/04_baseline_model.ipynb`); runtime 581 s; peak memory of the report kernel so far 11.7 GB
+- Run: 2026-12-09T15:05:53 (full data)
+- Produced by `report.ipynb` §6.4 (formerly `notebooks/04_baseline_model.ipynb`); runtime 648 s; peak memory of the report kernel so far 10.4 GB
 - Households: 5,109 (1,038 ToU, 4,071 Std), coverage >= 90%
 - Model: per-household ridge, 116 inputs (half-hour x day type, month, Std mean, Std mean x 3-h block), alpha = 0.01 by 5-fold whole-week CV; model used: ridge
 - Training rows: Normal half-hours outside all event windows. Predicted: 25,708,628 event-window half-hours (260,835 negative predictions, kept)
@@ -21,8 +21,8 @@
 
 | model              |   held_out_half_hours |   MAE_kwh |    bias_kwh |
 |:-------------------|----------------------:|----------:|------------:|
-| ridge (alpha=0.01) |               2493776 |  0.10232  | -1.4419e-05 |
-| LightGBM           |               2493776 |  0.098891 | -0.00018136 |
+| ridge (alpha=0.01) |               2493776 |   0.10232 | -1.4419e-05 |
+| LightGBM           |               2493776 |   0.09889 | -0.00018326 |
 - LightGBM MAE gain over ridge: +3.4%; rule (>= 5% AND |bias| no larger) -> **ridge**
 
 ## Held-out-week accuracy, ridge alpha=0.01 (kWh per half-hour; bias = predicted - actual)
