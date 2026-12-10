@@ -21,4 +21,4 @@ ToU - Std,"gap in mean (actual - usual) per half-hour, fake High",0.002015822525
 ToU - Std,"gap in mean (actual - usual) per half-hour, fake Low",0.00451664939,-0.002803264169,0.01176292502,kWh
 ToU - Std,gap in mean R_fake,1.607267631,-4.871097031,8.154063329,£/yr
 ToU,"mean C - B on REAL windows, refitted models (without fake windows)",-7.465061034,-14.10844206,-1.382259789,£/yr
-ToU,"mean C - B on REAL windows, notebook 05",-9.335518301,-15.45845574,-3.879965255,£/yr
+ToU,"mean C - B on REAL windows, §6.3 B",-9.335518301,-15.45845574,-3.879965255,£/yr

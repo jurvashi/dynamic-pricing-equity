@@ -1,7 +1,7 @@
 # Stage log: placebo
 
-- Run: 2026-12-07T21:56:18 (SAMPLE (demonstration only, not the study's findings))
-- Runtime: 235 s
+- Run: 2026-12-10T12:06:02 (SAMPLE (demonstration only, not the study's findings))
+- Runtime: 165 s
 
 ## Primary placebo set (D16: one demand-matched fake twin per real event) -> placebo_*.parquet
 

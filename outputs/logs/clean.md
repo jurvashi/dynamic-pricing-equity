@@ -1,7 +1,7 @@
 # Stage log: clean
 
-- Run: 2026-12-05T20:22:58 (full data)
-- Runtime: 426 s
+- Run: 2026-12-10T10:36:28 (full data)
+- Runtime: 329 s
 
 ## Slot calendar and tariff alignment (D1)
 

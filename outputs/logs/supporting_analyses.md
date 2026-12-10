@@ -1,7 +1,7 @@
 # Stage log: supporting analyses (report Appendix B)
 
-- Run: 2026-12-10T10:17:36 (full data)
-- Produced by `report.ipynb` Appendix B; runtime 501 s; peak memory of the report kernel so far 11.4 GB
+- Run: 2026-12-10T12:02:46 (full data)
+- Produced by `report.ipynb` Appendix B; runtime 481 s; peak memory of the report kernel so far 11.6 GB
 - Sensitivity A under the placebo rule: PASS (the verdict under the rule fixed in advance stays FAIL)
 - Flat-tariff false-response check (D27, pre-set): **PASS**; uninformative by construction
 
@@ -96,4 +96,4 @@
 | ToU - Std | gap in mean (actual - usual) per half-hour, fake Low               | -0.00030206 | -0.0012311  |  0.00063461 | kWh    |
 | ToU - Std | gap in mean R_fake                                                 |  0.06014    | -0.75353    |  0.85845    | £/yr   |
 | ToU       | mean C - B on REAL windows, refitted models (without fake windows) | -7.0511     | -8.0027     | -6.0551     | £/yr   |
-| ToU       | mean C - B on REAL windows, notebook 05                            | -7.0335     | -7.9546     | -6.1266     | £/yr   |
+| ToU       | mean C - B on REAL windows, §6.3 B                                 | -7.0335     | -7.9546     | -6.1266     | £/yr   |

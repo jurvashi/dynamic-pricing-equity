@@ -1,8 +1,8 @@
 # Stage log: rq1_eventstudy
 
-- Run: 2026-12-09T16:11:03 (full data)
-- Produced by `report.ipynb` §6.2 (formerly `notebooks/03_rq1_eventstudy.ipynb`); runtime 1,374 s; peak memory of the report kernel so far 11.0 GB
-- Model: kwh ~ ToU x 29 bins per price type | household x half-hour-of-day x day-type + UTC half-hour; SEs two-way clustered (household, local date); Frisch-Waugh computation with pyfixest 0.70.0 demeaning, checked against pf.feols (toys) and §6.1 (real data)
+- Run: 2026-12-10T11:20:18 (full data)
+- Produced by `report.ipynb` §6.2; runtime 1,719 s; peak memory of the report kernel so far 10.3 GB
+- Model: kwh ~ ToU x 29 bins per price type | household x half-hour-of-day x day-type + UTC half-hour; SEs two-way clustered (household, local date); Frisch-Waugh computation with pyfixest 0.70.0 demeaning, checked against pf.feols (Appendix A) and §6.1 (real data)
 - Main: 71,974,286 rows, 5,109 households, 350 dates. Stacked (clean events): 78,847,074 rows, 88 events
 - H1c verdict (pre-set rule): **NOT SUPPORTED**; all coefficients are associations (placebo FAIL, §6.1)
 

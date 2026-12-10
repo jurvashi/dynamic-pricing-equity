@@ -9,6 +9,22 @@ Dynamic electricity tariffs reward households that can move their use and may co
 
 **Main report:** [report.ipynb](report.ipynb) ([PDF](pdf/report.pdf))
 
+**How the report is organised.** §1–5 give the motivation, background, research questions, data and methods. §6 holds
+the findings and all the analysis code:
+* §6.1 difference-in-differences and placebo test;
+* §6.2 event study (Figure 1);
+* §6.3 usual-use model, bills and who gains (Figures 2–4);
+* §6.4 robustness;
+* §6.5 summary of hypotheses.
+
+Each part of §6 follows the same steps (data → model → validation → estimate → sensitivity) and ends with a
+**Findings** summary. §7–9 hold the discussion, conclusion and references. The appendices hold:
+* **A:** tests of every analysis function on hand-made examples;
+* **B:** supporting analyses (sensitivity checks, the flat-tariff check, the model-noise benchmark);
+* **C:** technical notes.
+
+Appendix code is collapsed in the notebook and left out of the PDF.
+
 > **All results are associations, not causal effects.** Households chose to join the dynamic tariff, and the RQ1 placebo test, whose pass rule was fixed in advance, failed (fake Low-price events showed a small but significant ToU–Std difference).
 
 ---
@@ -52,7 +68,7 @@ There are two ways to run the code.
 | Input | 168 raw CSV files + `Tariffs.xlsx`, downloaded to `data/raw/` (about 8 GB) | `data/sample/` in this repo: 50 households (25 ToU, 25 Std), 2013, 3.8 MB |
 | Command | `make all` | `make sample` |
 | Runtime | about 1.5 h with the machine awake | about 10 min |
-| Memory | about 12 GB RAM (peak 11.8 GB); a 16 GB machine is enough | about 1 GB |
+| Memory | about 12 GB RAM at peak; a 16 GB machine is enough | about 1 GB |
 | Outputs | `outputs/{tables,figures,logs}/`, notebooks executed in place | the same folders with a `sample/` subfolder; nothing full-data is overwritten |
 
 > **Sample results are for demonstration only and are not the study's findings.** With 25 households per group the estimates are very noisy, and checks can come out differently (for example, the RQ1 placebo passes on the sample but fails on the full data). See [data/sample/README.md](data/sample/README.md).
@@ -79,13 +95,14 @@ There are two ways to run the code.
    | `test` | pytest for `src/` | seconds | small |
    | `preprocessing` | [00_preprocessing.ipynb](notebooks/00_preprocessing.ipynb) runs and documents the `src/` modules: ingest, clean, events, placebo, ±3 h events | about 13 min | DuckDB limit 9 GB |
    | `eda` | [01_eda.ipynb](notebooks/01_eda.ipynb) | under 1 min | small |
-   | `report` | [report.ipynb](report.ipynb): the written study **and all analysis code**: DiD and placebo (§6.1), event study (§6.2), usual-use model, bills and placebo-window check (§6.3), robustness (§6.4), all figures | about 42 min (+ about 20 min to re-fit the event study) | 11.8 GB |
+   | `report` | [report.ipynb](report.ipynb): the written study **and all analysis code**: DiD and placebo (§6.1), event study (§6.2), usual-use model, bills and placebo-window check (§6.3), robustness (§6.4), all figures, Appendices A–B | about 45 min (+ about 20 min to re-fit the event study) | about 12 GB |
 
    `make all` re-fits the event study inside the report (`RUN_EVENT_STUDY=1`, about 20 min more with the machine awake; the
    committed fit once took 10 h of wall-clock time because the machine slept). `make report` on its own loads the saved
    event-study fit and re-runs everything else.
 
-   PDFs of the report and the two helper notebooks are in [pdf/](pdf/) (`make pdf`).
+   PDFs of the report and the two helper notebooks are in [pdf/](pdf/) (`make pdf`, which needs Google Chrome for
+   the HTML-to-PDF step).
 4. **Development run.** `DEV=1 make …` uses a fixed 200-household subset of the full data and writes to `*/dev/` folders.
 
 Every tunable number (prices, thresholds, windows, seeds) is in [config.yaml](config.yaml). Derived data (`data/interim/`, `data/processed/`) are not committed.
@@ -120,6 +137,18 @@ No other data source is used.
 > **Attribution:** UK Power Networks. (2014). *SmartMeter energy consumption data in London households* [Data set]. London Datastore. https://data.london.gov.uk/dataset/smartmeter-energy-consumption-data-in-london-households-vqm0d. Licensed under CC BY 4.0. The sample in `data/sample/` is a subset (50 households, 2013) of this dataset; no values were changed.
 
 The full raw data are not redistributed here; download them from the dataset page.
+
+**Terms of use.** Use of the London Datastore is governed by its [terms and conditions](https://data.london.gov.uk/about/terms-and-conditions). As those terms ask: the Greater London Authority cannot warrant the quality or accuracy of the data reused here.
+
+**Relevant resources:**
+* Data provider: [UK Power Networks](https://www.ukpowernetworks.co.uk/); host: [London Datastore](https://data.london.gov.uk/about/) (Greater London Authority); trial: [Low Carbon London](https://innovation.ukpowernetworks.co.uk/projects/low-carbon-london/).
+* Dataset page and downloads: [SmartMeter Energy Consumption Data in London Households](https://data.london.gov.uk/dataset/smartmeter-energy-consumption-data-in-london-households-vqm0d).
+* Licence deed: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) ([legal code](https://creativecommons.org/licenses/by/4.0/legalcode)).
+* Software documentation:
+  * data handling: [DuckDB](https://duckdb.org/docs/), [pandas](https://pandas.pydata.org/docs/), [PyArrow](https://arrow.apache.org/docs/python/);
+  * models: [pyfixest](https://py-econometrics.github.io/pyfixest/) (fixed-effects regressions), [scikit-learn](https://scikit-learn.org/stable/) and [LightGBM](https://lightgbm.readthedocs.io/) (model comparison);
+  * figures and tests: [matplotlib](https://matplotlib.org/stable/), [pytest](https://docs.pytest.org/);
+  * notebooks: [Jupyter nbconvert](https://nbconvert.readthedocs.io/).
 
 **Ethics.**
 * Half-hourly readings can reveal when people are home, asleep or away. Household IDs are pseudonymous; only aggregates are reported, and no attempt is made to link households to any other data.

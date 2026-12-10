@@ -49,7 +49,7 @@
   as an input (α = 0.01), so the Std average prediction reproduces the Std mean at every half-hour. It cannot
   detect ToU-specific bias at event times (found in review, after the results). The RQ1 placebo failed, so all
   RQ2 results are associations.
-- **Placebo-window check (D29, added after results; notebook 05b): PASS.** ToU models refitted without the fake
+- **Placebo-window check (D29, added after results; report §6.3 C): PASS.** ToU models refitted without the fake
   windows give a mean behavioural component of +£0.13 per household per year on the RQ1 fake windows
   (95 % CI −0.59 to +0.82), 2 % of the real −£7.03. On the real windows the refitted models give −£7.05
   (vs −£7.03), so the refit is a fair stand-in. Limits:
@@ -73,7 +73,7 @@
   8.5 days). Its 97 % ratio therefore mixes a narrower window, a new training set and new controls.
 - The bootstrap CIs leave out each household's model-estimation error, here as elsewhere.
 - Only one choice is changed at a time, and interactions are not tested. The ridge penalty is not re-tuned per variant
-  (α = 0.01 from notebook 04). No placebo is run per variant.
+  (α = 0.01 from report §6.3 A). No placebo is run per variant.
 - The ±3 h variant measures a narrower behavioural component by construction (−£6.81 vs −£7.03), and its usual-use model
   trains on the hours 3–6 h from events.
 - Not run (future work): leave-one-event-out; log-kWh outcomes. The event study was not re-run under the variants.

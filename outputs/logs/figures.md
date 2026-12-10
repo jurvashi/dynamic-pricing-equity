@@ -1,9 +1,9 @@
 # Stage log: figures (study plan 5.7)
 
-- Run: 2026-12-10T09:32:26 (full data)
-- Produced by `report.ipynb` §6.2 and §6.3 (formerly `notebooks/07_figures.ipynb`); redraws saved results from §6.1–6.3, no new estimation
+- Run: 2026-12-10T11:35:07 (full data)
+- Produced by `report.ipynb` §6.2 and §6.3; redraws saved results from §6.1–6.3, no new estimation
 - Households: 1,038 ToU (figures 2-3), 4,071 Std (reference outline in figure 2)
-- Outputs: fig1_event_study.png, fig2_bill_distributions.png, fig3_components_scatter.png, fig5_rq2_evening_peak.png
+- Outputs: fig1_event_study.png, fig2_bill_distributions.png, fig3_components_scatter.png, fig4_rq2_evening_peak.png
 
 ## Numbers shown in the figures
 
@@ -17,8 +17,8 @@
 - Fig 3 quadrant routine helps, response hurts: 22.1%
 - Fig 3 quadrant routine hurts, response hurts: 6.6%
 - Fig 3: pays more 16.3%; among them B − A > 0 68.6%, C − B < 0 27.8%; 41 households clipped to the edge
-- Fig 5 evening-peak quintile 1: schedule −£14.57, behaviour −£4.42, total −£18.99 (CI −£22.29 to −£15.74)
-- Fig 5 evening-peak quintile 2: schedule −£9.15, behaviour −£7.17, total −£16.32 (CI −£18.64 to −£14.14)
-- Fig 5 evening-peak quintile 3: schedule −£6.20, behaviour −£8.55, total −£14.76 (CI −£17.90 to −£11.79)
-- Fig 5 evening-peak quintile 4: schedule −£3.31, behaviour −£7.85, total −£11.16 (CI −£13.42 to −£8.90)
-- Fig 5 evening-peak quintile 5: schedule +£2.72, behaviour −£7.18, total −£4.46 (CI −£6.95 to −£1.83)
+- Fig 4 evening-peak quintile 1: schedule −£14.57, behaviour −£4.42, total −£18.99 (CI −£22.29 to −£15.74)
+- Fig 4 evening-peak quintile 2: schedule −£9.15, behaviour −£7.17, total −£16.32 (CI −£18.64 to −£14.14)
+- Fig 4 evening-peak quintile 3: schedule −£6.20, behaviour −£8.55, total −£14.76 (CI −£17.90 to −£11.79)
+- Fig 4 evening-peak quintile 4: schedule −£3.31, behaviour −£7.85, total −£11.16 (CI −£13.42 to −£8.90)
+- Fig 4 evening-peak quintile 5: schedule +£2.72, behaviour −£7.18, total −£4.46 (CI −£6.95 to −£1.83)
