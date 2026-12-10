@@ -1,10 +1,10 @@
 # Stage log: rq1_eventstudy
 
-- Run: 2026-12-07T21:57:00 (SAMPLE (demonstration only, not the study's findings))
-- Produced by `report.ipynb` §6.3 (formerly `notebooks/03_rq1_eventstudy.ipynb`); runtime 11 s; peak memory of the report kernel so far 0.7 GB
-- Model: kwh ~ ToU x 29 bins per price type | household x half-hour-of-day x day-type + UTC half-hour; SEs two-way clustered (household, local date); Frisch-Waugh computation with pyfixest 0.70.0 demeaning, checked against pf.feols (toys) and notebook 02 (real data)
+- Run: 2026-12-09T22:24:24 (SAMPLE (demonstration only, not the study's findings))
+- Produced by `report.ipynb` §6.2 (formerly `notebooks/03_rq1_eventstudy.ipynb`); runtime 18 s; peak memory of the report kernel so far 0.7 GB
+- Model: kwh ~ ToU x 29 bins per price type | household x half-hour-of-day x day-type + UTC half-hour; SEs two-way clustered (household, local date); Frisch-Waugh computation with pyfixest 0.70.0 demeaning, checked against pf.feols (Appendix A) and §6.1 (real data)
 - Main: 705,152 rows, 50 households, 350 dates. Stacked (clean events): 772,317 rows, 88 events
-- H1c verdict (pre-set rule): **NOT SUPPORTED**; all coefficients are associations (placebo FAIL, notebook 02)
+- H1c verdict (pre-set rule): **NOT SUPPORTED**; all coefficients are associations (placebo FAIL, §6.1)
 
 ## Sample
 
@@ -12,12 +12,12 @@
 |-------:|-------------:|-----------------:|-------------:|--------:|
 | 705152 |           50 |               25 |        14106 |     350 |
 
-## Check: notebook 02 DiD reproduced
+## Check: §6.1 DiD reproduced
 
-| type   |      beta |   beta_nb02 |        se |   se_nb02 |
-|:-------|----------:|------------:|----------:|----------:|
-| High   | -0.022947 |   -0.022947 | 0.0078134 | 0.0078134 |
-| Low    |  0.019215 |    0.019215 | 0.009808  | 0.009808  |
+| type   |      beta |   beta_6_1 |        se |    se_6_1 |
+|:-------|----------:|-----------:|----------:|----------:|
+| High   | -0.022947 |  -0.022947 | 0.0078134 | 0.0078134 |
+| Low    |  0.019215 |   0.019215 | 0.009808  | 0.009808  |
 
 - **H1c verdict (pre-set rule): NOT SUPPORTED**
 

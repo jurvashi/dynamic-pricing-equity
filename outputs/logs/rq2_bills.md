@@ -1,18 +1,9 @@
 # Stage log: rq2_bills
 
-- Run: 2026-12-09T20:33:04 (full data)
-- Produced by `report.ipynb` §6.3 B (formerly `notebooks/05_rq2_bills.ipynb`); runtime 95 s; peak memory of the report kernel so far 10.9 GB
+- Run: 2026-12-09T22:49:29 (full data)
+- Produced by `report.ipynb` §6.3 B (formerly `notebooks/05_rq2_bills.ipynb`); runtime 49 s; peak memory of the report kernel so far 10.3 GB
 - Households: 1,038 ToU, 4,071 Std (coverage >= 90%); bills over each household's valid half-hours, scaled to a year (17,520 / n); usual = model value in 25,708,628 event-window half-hours, actual elsewhere
-- False-response verdict: **PASS**; all results are associations (RQ1 placebo FAIL)
-
-## Flat-tariff false-response check (D27)
-
-| quantity                     |   estimate |   ci_low |   ci_high | unit             |
-|:-----------------------------|-----------:|---------:|----------:|:-----------------|
-| Std mean C − B (behavioural) |   0.007317 |  -0.2754 |    0.3012 | £/household/year |
-| Std mean |C − B|             |   6.28     |   6.053  |    6.509  | £/household/year |
-| ToU mean C − B, for scale    |  -7.034    |  -7.955  |   -6.127  | £/household/year |
-- **False-response verdict (pre-set rule: 95% CI of Std mean C - B includes 0): PASS**. Caveat: the Std mean is one of the model's inputs, so the Std average is close to zero by construction; the check cannot detect ToU-specific bias at event times.
+- All results are associations (RQ1 placebo FAIL); flat-tariff check (D27): Appendix B2
 
 ## Agreement with RQ1 (D28): implied % change in use during High/Low half-hours
 
@@ -44,26 +35,6 @@
 | median B − A                                                            |    -4.715  |  -5.397  |   -4.037  | £/yr   |
 | median C − B                                                            |    -4.173  |  -4.742  |   -3.514  | £/yr   |
 | median C − A                                                            |    -9.692  | -10.86   |   -8.682  | £/yr   |
-
-## Per-household behavioural component: ToU vs Std noise benchmark
-
-| statistic                            |        ToU |   Std (model noise only) |
-|:-------------------------------------|-----------:|-------------------------:|
-| households                           | 1,038      |               4,071      |
-| sd of C − B (£/yr)                   |    15.14   |                   9.713  |
-| mean |C − B| (£/yr)                  |    10.35   |                   6.28   |
-| share C − B < 0                      |     0.7129 |                   0.5102 |
-| share C − B > 0                      |     0.2871 |                   0.4893 |
-| share C − B < −£5                    |     0.4576 |                   0.214  |
-| share C − B > +£5                    |     0.1118 |                   0.2049 |
-| top-20 % share of behavioural saving |     0.6681 |                   0.7787 |
-
-## Model-free shares (no usual-consumption model)
-
-| quantity                                                    |   estimate |   ci_low |   ci_high | unit   |
-|:------------------------------------------------------------|-----------:|---------:|----------:|:-------|
-| share paying less, model-free (C < flat price x actual use) |     0.8632 |   0.842  |    0.8844 | share  |
-| share paying more, model-free                               |     0.1368 |   0.1156 |    0.158  | share  |
 
 ## ToU components by quintile of consumption pattern (£/household/year)
 
