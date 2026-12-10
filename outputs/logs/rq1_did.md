@@ -1,7 +1,7 @@
 # Stage log: rq1_did
 
-- Run: 2026-12-09T22:38:40 (full data)
-- Produced by `report.ipynb` §6.1 (formerly `notebooks/02_rq1_did.ipynb`); runtime 588 s; peak memory of the report kernel so far 10.3 GB
+- Run: 2026-12-10T08:09:07 (full data)
+- Produced by `report.ipynb` §6.1 (formerly `notebooks/02_rq1_did.ipynb`); runtime 573 s; peak memory of the report kernel so far 11.1 GB
 - Model: kwh ~ tou_high + tou_low | household x half-hour-of-day x day-type + UTC half-hour; SEs two-way clustered (household, local date); pyfixest 0.70.0
 - Placebo verdict: **FAIL**; real coefficients reported as **associations**
 

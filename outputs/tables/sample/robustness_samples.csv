@@ -1,5 +1,5 @@
 variant,coverage,window_hours,DiD rows,DiD households,ToU households,Std households,event-window half-hours,predicted ToU window half-hours,DiD seconds,total seconds
-main_check,0.9,6,705152,50,25,25,5040,125984,2,9
+main_check,0.9,6,705152,50,25,25,5040,125984,3,17
 cov80,0.8,6,705152,50,25,25,5040,125984,2,10
 cov95,0.95,6,705152,50,25,25,5040,125984,2,9
 win3,0.9,3,613772,50,25,25,3762,94037,1,9
