@@ -16,10 +16,10 @@ export DEV SAMPLE RUN_EVENT_STUDY
 # preprocessing = notebooks/00_preprocessing.ipynb, which runs and documents ingest, clean, events, placebo, events_w3
 STAGES := preprocessing eda report
 
-.PHONY: all sample sample_data preprocessing report pdf test ingest clean events placebo eda events_w3
+.PHONY: all sample sample_data preprocessing report pdf abstract test ingest clean events placebo eda events_w3
 
 all: RUN_EVENT_STUDY = 1
-all: test $(STAGES)
+all: test $(STAGES) abstract
 
 # Whole pipeline on data/sample/ (50 households, 2013). Every output goes to a sample/ subfolder.
 sample:
@@ -40,6 +40,10 @@ pdf:
 		"$(CHROME)" --headless=new --disable-gpu --no-pdf-header-footer --run-all-compositor-stages-before-draw \
 			--virtual-time-budget=20000 --print-to-pdf="$(CURDIR)/pdf/$$name.pdf" "file://$(CURDIR)/pdf/html/$$name.html" || exit 1; \
 	done
+
+# Graphical abstract for the README, drawn from the full-data tables in outputs/tables/ (not run by `make sample`).
+abstract:
+	$(PY) docs/graphical_abstract.py
 
 # Build data/sample/ from the full raw files (run once; needs the full-data households table).
 sample_data:
