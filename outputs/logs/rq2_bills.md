@@ -1,7 +1,7 @@
 # Stage log: rq2_bills
 
-- Run: 2026-12-09T16:21:17 (full data)
-- Produced by `report.ipynb` §6.3 B (formerly `notebooks/05_rq2_bills.ipynb`); runtime 56 s; peak memory of the report kernel so far 11.0 GB
+- Run: 2026-12-09T20:33:04 (full data)
+- Produced by `report.ipynb` §6.3 B (formerly `notebooks/05_rq2_bills.ipynb`); runtime 95 s; peak memory of the report kernel so far 10.9 GB
 - Households: 1,038 ToU, 4,071 Std (coverage >= 90%); bills over each household's valid half-hours, scaled to a year (17,520 / n); usual = model value in 25,708,628 event-window half-hours, actual elsewhere
 - False-response verdict: **PASS**; all results are associations (RQ1 placebo FAIL)
 
