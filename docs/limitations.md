@@ -1,6 +1,6 @@
 # Limitations and future work (running list for the README)
 
-## RQ1 difference-in-differences (report §6.2)
+## RQ1 difference-in-differences (report §6.1)
 - The placebo (D16), with its pass rule fixed before the results, failed: the fake-Low 95 % CI is −0.00406 to −0.000002 kWh (p = 0.0498).
   β_H and β_L are therefore reported as associations, not causal effects.
 - Households opted in to the dynamic tariff, so the results describe opted-in households (London, 2013).
@@ -9,10 +9,10 @@
   events tested at the same time (106 of 161 events have a twin; few winter Low events), so it cannot separate the
   two. **Future work:** run the primary placebo on only the 106 real events that have a D17 twin. Not run, because it
   would be another analysis chosen after the result (decided 2026-12-03).
-- Sensitivity 6.2 (D18) rules out only one reason for the gap to Bañales et al. on High: including the pre/post-event
+- Sensitivity B (D18) rules out only one reason for the gap to Bañales et al. on High: including the pre/post-event
   hours. Differences in method, the coverage rule and the control-day rules are untested.
 
-## RQ1 event study (report §6.3)
+## RQ1 event study (report §6.2)
 - H1c is not supported. Shifting further than 6 h from an event (e.g. to the next day) is outside the design.
 - The main (distributed-lag) model and the clean-event stacked design disagree after High events (−0.050 vs
   +0.009 kWh over 6 h) and on the size of the Low response (0.0118 vs 0.0207 kWh per half-hour). A possible
@@ -35,7 +35,7 @@
 - The full run needs the Mac awake and on power: it took 10 h of wall-clock time because the machine slept
   overnight (projected about 20 min awake).
 
-## RQ2 usual consumption and bills (report §6.4)
+## RQ2 usual consumption and bills (report §6.3)
 - The behavioural component covers only the event ±6 h windows (D23). Use moved further away, and any effect of
   simply being on the tariff, are not captured.
 - Household-bootstrap CIs reflect which households were sampled, not the uncertainty of each household's model.
@@ -63,7 +63,7 @@
 - The H2a/H2c shares (84 % pay less, 16 % pay more) are per-household and contain model error. A model-free version
   (actual use at dynamic vs flat prices) gives 86 % / 14 %.
 
-## Robustness (report §6.5, D30–D32)
+## Robustness (report §6.4, D30–D32)
 - All headline results hold under 80 % and 95 % coverage and a ±3 h window (27 of 27 cells under the pre-set rule).
   Only 15 of these cells are informative (β_H, β_L, mean B − A, C − B, C − A per variant). The β-in-% cells repeat
   the kWh test, and the two shares are far from 0.

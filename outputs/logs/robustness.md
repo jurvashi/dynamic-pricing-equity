@@ -1,20 +1,20 @@
 # Stage log: robustness (study plan 5.6; D30-D32)
 
-- Run: 2026-12-09T15:28:52 (full data)
-- Produced by `report.ipynb` §6.5 (formerly `notebooks/06_robustness.ipynb`); runtime 1,076 s; peak memory of the report kernel so far 11.8 GB
+- Run: 2026-12-09T16:39:52 (full data)
+- Produced by `report.ipynb` §6.4 (formerly `notebooks/06_robustness.ipynb`); runtime 872 s; peak memory of the report kernel so far 12.1 GB
 - Variants: cov80 (coverage 0.8, window ±6 h), cov95 (coverage 0.95, window ±6 h), win3 (coverage 0.9, window ±3 h)
-- Fixed: DiD spec and two-way clustering; ridge alpha = 0.01 (notebook 04); D26 scaling; bootstrap 2,000 draws (seed 20131)
+- Fixed: DiD spec and two-way clustering; ridge alpha = 0.01 (§6.3 part A); D26 scaling; bootstrap 2,000 draws (seed 20131)
 - D31 holds in 27 of 27 (quantity, variant) cells
 
 ## Samples per variant
 
 | variant   |   coverage |   window_hours |   DiD rows |   DiD households |   ToU households |   Std households |   event-window half-hours |   predicted ToU window half-hours |   DiD seconds |   total seconds |
 |:----------|-----------:|---------------:|-----------:|-----------------:|-----------------:|-----------------:|--------------------------:|----------------------------------:|--------------:|----------------:|
-| cov80     |       0.8  |              6 |   72891106 |             5184 |             1046 |             4138 |                      5040 |                           5257873 |           288 |             338 |
-| cov95     |       0.95 |              6 |   71413057 |             5066 |             1032 |             4034 |                      5040 |                           5197877 |           315 |             362 |
-| win3      |       0.9  |              3 |   62643423 |             5109 |             1038 |             4071 |                      3762 |                           3900168 |           320 |             375 |
+| cov80     |       0.8  |              6 |   72891106 |             5184 |             1046 |             4138 |                      5040 |                           5257873 |           286 |             330 |
+| cov95     |       0.95 |              6 |   71413057 |             5066 |             1032 |             4034 |                      5040 |                           5197877 |           258 |             301 |
+| win3      |       0.9  |              3 |   62643423 |             5109 |             1038 |             4071 |                      3762 |                           3900168 |           199 |             239 |
 
-## Estimates by variant (main = notebooks 02/05)
+## Estimates by variant (main = §6.1 / §6.3)
 
 | quantity                            |   estimate |      ci_low |    ci_high | variant   |   main_estimate |   diff_vs_main |   holds |
 |:------------------------------------|-----------:|------------:|-----------:|:----------|----------------:|---------------:|--------:|

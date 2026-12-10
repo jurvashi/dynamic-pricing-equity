@@ -17,7 +17,7 @@ Dynamic electricity tariffs reward households that can move their use and may co
 
 **Sample:** 2013, households with at least 90 % of the year's half-hours recorded. That is 1,038 ToU households and 4,071 flat-tariff ("Std") households, 72–89 M half-hourly readings depending on the analysis.
 
-### RQ1: do ToU households respond to price events? (report §6.2–6.3)
+### RQ1: do ToU households respond to price events? (report §6.1–6.2)
 
 | Hypothesis | Result |
 |---|---|
@@ -27,7 +27,7 @@ Dynamic electricity tariffs reward households that can move their use and may co
 
 The placebo test failed narrowly (fake Low events: −0.00203 kWh per half-hour, p = 0.0498), so these are associations. ToU use is also lower in the 6 h before Low events (−0.050 kWh, CI −0.071 to −0.029). This could be anticipation (holding use back for the cheap period) or a pre-trend; the design cannot tell which.
 
-### RQ2: who gains on the dynamic tariff? (report §6.4)
+### RQ2: who gains on the dynamic tariff? (report §6.3)
 
 Each ToU household's bill change is split into a **price-schedule effect** (usual use at dynamic vs flat prices, B − A) and a **behavioural component** (actual vs usual use at dynamic prices, C − B).
 
@@ -39,7 +39,7 @@ Each ToU household's bill change is split into a **price-schedule effect** (usua
 
 A placebo-window check (added after results) found no sign that the behavioural component is model bias: +£0.13 (CI −0.59 to +0.82).
 
-**Robustness** (report §6.5): all headline estimates keep their sign and significance with 80 % or 95 % coverage and with a ±3 h event window.
+**Robustness** (report §6.4): all headline estimates keep their sign and significance with 80 % or 95 % coverage and with a ±3 h event window.
 
 ---
 
@@ -79,7 +79,7 @@ There are two ways to run the code.
    | `test` | pytest for `src/` | seconds | small |
    | `preprocessing` | [00_preprocessing.ipynb](notebooks/00_preprocessing.ipynb) runs and documents the `src/` modules: ingest, clean, events, placebo, ±3 h events | about 13 min | DuckDB limit 9 GB |
    | `eda` | [01_eda.ipynb](notebooks/01_eda.ipynb) | under 1 min | small |
-   | `report` | [report.ipynb](report.ipynb): the written study **and all analysis code**: DiD and placebo (§6.2), event study (§6.3), usual-use model, bills and placebo-window check (§6.4), robustness (§6.5), all figures | about 42 min (+ about 20 min to re-fit the event study) | 11.8 GB |
+   | `report` | [report.ipynb](report.ipynb): the written study **and all analysis code**: DiD and placebo (§6.1), event study (§6.2), usual-use model, bills and placebo-window check (§6.3), robustness (§6.4), all figures | about 42 min (+ about 20 min to re-fit the event study) | 11.8 GB |
 
    `make all` re-fits the event study inside the report (`RUN_EVENT_STUDY=1`, about 20 min more with the machine awake; the
    committed fit once took 10 h of wall-clock time because the machine slept). `make report` on its own loads the saved

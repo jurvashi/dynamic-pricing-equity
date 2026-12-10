@@ -1,10 +1,10 @@
 # Stage log: rq1_eventstudy
 
-- Run: 2026-12-04T08:16:19 (full data)
-- Produced by `notebooks/03_rq1_eventstudy.ipynb` (self-contained); runtime 36,762 s; peak memory 9.6 GB
-- Model: kwh ~ ToU x 29 bins per price type | household x half-hour-of-day x day-type + UTC half-hour; SEs two-way clustered (household, local date); Frisch-Waugh computation with pyfixest 0.70.0 demeaning, checked against pf.feols (toys) and notebook 02 (real data)
+- Run: 2026-12-09T16:11:03 (full data)
+- Produced by `report.ipynb` §6.2 (formerly `notebooks/03_rq1_eventstudy.ipynb`); runtime 1,374 s; peak memory of the report kernel so far 11.0 GB
+- Model: kwh ~ ToU x 29 bins per price type | household x half-hour-of-day x day-type + UTC half-hour; SEs two-way clustered (household, local date); Frisch-Waugh computation with pyfixest 0.70.0 demeaning, checked against pf.feols (toys) and §6.1 (real data)
 - Main: 71,974,286 rows, 5,109 households, 350 dates. Stacked (clean events): 78,847,074 rows, 88 events
-- H1c verdict (pre-set rule): **NOT SUPPORTED**; all coefficients are associations (placebo FAIL, notebook 02)
+- H1c verdict (pre-set rule): **NOT SUPPORTED**; all coefficients are associations (placebo FAIL, §6.1)
 
 ## Sample
 
@@ -12,12 +12,12 @@
 |---------:|-------------:|-----------------:|-------------:|--------:|
 | 71974286 |         5109 |             1038 |        14106 |     350 |
 
-## Check: notebook 02 DiD reproduced
+## Check: §6.1 DiD reproduced
 
-| type   |      beta |   beta_nb02 |        se |   se_nb02 |
-|:-------|----------:|------------:|----------:|----------:|
-| High   | -0.015549 |   -0.015549 | 0.0015964 | 0.0015964 |
-| Low    |  0.011559 |    0.011559 | 0.0017185 | 0.0017185 |
+| type   |      beta |   beta_6_1 |        se |    se_6_1 |
+|:-------|----------:|-----------:|----------:|----------:|
+| High   | -0.015549 |  -0.015549 | 0.0015964 | 0.0015964 |
+| Low    |  0.011559 |   0.011559 | 0.0017185 | 0.0017185 |
 
 - **H1c verdict (pre-set rule): NOT SUPPORTED**
 
