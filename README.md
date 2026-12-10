@@ -73,7 +73,7 @@ There are two ways to run the code.
 | Command | `make all` | `make sample` |
 | Runtime | about 1.5 h with the machine awake | about 10 min |
 | Memory | about 12 GB RAM at peak; a 16 GB machine is enough | about 1 GB |
-| Outputs | `outputs/{tables,figures,logs}/`, notebooks executed in place | the same folders with a `sample/` subfolder; nothing full-data is overwritten |
+| Outputs | `outputs/{tables,figures,logs}/`, notebooks executed in place | the same folders with a `sample/` subfolder, and executed notebooks in `outputs/notebooks/sample/` (not committed); nothing full-data is overwritten |
 
 > **Sample results are for demonstration only and are not the study's findings.** With 25 households per group the estimates are very noisy, and checks can come out differently (for example, the RQ1 placebo passes on the sample but fails on the full data). See [data/sample/README.md](data/sample/README.md).
 
