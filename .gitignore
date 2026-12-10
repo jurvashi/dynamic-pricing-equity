@@ -22,3 +22,6 @@ CLAUDE.md
 !data/sample/**
 outputs/.sample_start
 pdf/html/
+
+# Planning notes and course material: kept locally, not on GitHub
+docs/

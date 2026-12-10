@@ -7,9 +7,9 @@ Household responses to price events and their bill consequences in the Low Carbo
 
 Dynamic electricity tariffs reward households that can move their use and may cost those that cannot. Using half-hourly smart-meter data from the Low Carbon London trial (2013; 1,038 dynamic-tariff and 4,071 flat-tariff households), I ask how dynamic-tariff households changed their use during price events, and what that meant for their bills. A difference-in-differences model, comparing each household with its own routine and with flat-tariff households, finds use 6.5 % lower during High-price and 5.8 % higher during Low-price half-hours. A placebo test with a pass rule fixed in advance failed narrowly, so these are associations, not causal effects. There is no evidence that the High-price reduction reappeared in the six hours around events. Using a per-household model of usual use to split each bill change, 84 % of dynamic-tariff households paid less than on the flat tariff, on average £13.14 a year: £6.10 from the price schedule itself and £7.03 from the behavioural component. Households whose usual use falls heavily in the evening peak gained least; on average, the schedule alone raised their bill. The main estimates keep their sign and significance under 80 % and 95 % coverage rules and a ±3 h event window.
 
-![Graphical abstract: (1) the data and the 2013 prices; (2) ToU households used 6.5 % less in High-price and 5.8 % more in Low-price half-hours; (3) the mean bill fell by £13.14 a year, £6.10 from the price schedule and £7.03 from changed behaviour; (4) households with the most evening use gained least, and for them the schedule alone raised the bill.](docs/graphical_abstract.png)
+![Graphical abstract: (1) the data and the 2013 prices; (2) ToU households used 6.5 % less in High-price and 5.8 % more in Low-price half-hours; (3) the mean bill fell by £13.14 a year, £6.10 from the price schedule and £7.03 from changed behaviour; (4) households with the most evening use gained least, and for them the schedule alone raised the bill.](outputs/figures/graphical_abstract.png)
 
-*Graphical abstract. Every number is read from `outputs/tables/` by [docs/graphical_abstract.py](docs/graphical_abstract.py) (`make abstract`).*
+*Graphical abstract. Every number is read from `outputs/tables/` by [graphical_abstract.py](graphical_abstract.py) (`make abstract`).*
 
 **Main report:** [report.ipynb](report.ipynb) ([PDF](pdf/report.pdf))
 
@@ -120,7 +120,7 @@ src/          data processing (ingest, clean, events, placebo, sample), tested b
 data/sample/  50-household demonstration sample (CC BY 4.0)
 outputs/      tables/, figures/, logs/ (full data); */sample/ holds the sample run's outputs
 pdf/          PDFs of the report and the two helper notebooks
-docs/         study plan, the running list of limitations, and the graphical abstract (script + PNG)
+graphical_abstract.py  draws the README's graphical abstract from outputs/tables/ (`make abstract`)
 config.yaml   every tunable number
 Makefile      `make all` (full data) and `make sample` (demonstration)
 ```
@@ -183,7 +183,7 @@ All counts are logged in `outputs/logs/clean.md` and `outputs/logs/events.md`.
 
 ## Limitations
 
-The full running list is in [docs/limitations.md](docs/limitations.md). The three most important:
+The full list is in report §7.1. The three most important:
 
 * **Associations, not causation.** Households opted in, and the RQ1 placebo failed (by a narrow margin, at Low-event times). Results describe opted-in London households in 2013. They may not transfer to a mandatory tariff or to today's prices.
 * **Per-household estimates are noisy.** Under pure model error (Std households), the average absolute behavioural component is £6.28 a year, about 60 % of the ToU average absolute value (£10.35). Only group summaries and distributions should be read. No individual household's figure is meaningful on its own.

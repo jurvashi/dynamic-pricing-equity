@@ -43,7 +43,7 @@ pdf:
 
 # Graphical abstract for the README, drawn from the full-data tables in outputs/tables/ (not run by `make sample`).
 abstract:
-	$(PY) docs/graphical_abstract.py
+	$(PY) graphical_abstract.py
 
 # Build data/sample/ from the full raw files (run once; needs the full-data households table).
 sample_data:

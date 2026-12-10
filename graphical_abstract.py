@@ -1,8 +1,8 @@
 """Graphical abstract for the README: data -> response (RQ1) -> bill change (RQ2) -> who gains.
 
 Every number is read from outputs/tables/ (full-data results), so the figure cannot drift from the report.
-Run:  make abstract   (or .venv/bin/python docs/graphical_abstract.py)
-Writes docs/graphical_abstract.png.
+Run:  make abstract   (or .venv/bin/python graphical_abstract.py)
+Writes outputs/figures/graphical_abstract.png.
 """
 from pathlib import Path
 
@@ -13,9 +13,9 @@ import matplotlib.pyplot as plt  # noqa: E402
 import pandas as pd  # noqa: E402
 import yaml  # noqa: E402
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parent
 TAB = ROOT / "outputs" / "tables"
-OUT = ROOT / "docs" / "graphical_abstract.png"
+OUT = ROOT / "outputs" / "figures" / "graphical_abstract.png"
 
 # Same colours as the report: blue = price schedule, orange = changed behaviour (reference palette slots 1 and 2).
 BLUE, ORANGE, TEXT, TEXT2, GRID, NEUTRAL = "#257de0", "#f47230", "#191919", "#666666", "#e6e6e6", "#8c8c8c"
