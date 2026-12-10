@@ -196,7 +196,7 @@ The full list is in report §7.1. The three most important:
 * **Code:** [MIT License](LICENSE), © 2026 Urvashi Jha.
 * **Data:** CC BY 4.0, UK Power Networks (see above).
 
-Built with Claude Code; the author is re-checking all of the code.
+**AI disclosure:** this project was built with Claude Code (Anthropic's AI coding assistant); how it was used is described at the start of the [report](report.ipynb).
 
 ---
 
