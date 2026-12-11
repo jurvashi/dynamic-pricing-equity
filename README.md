@@ -114,15 +114,37 @@ Every tunable number (prices, thresholds, windows, seeds) is in [config.yaml](co
 ### Layout
 
 ```
-report.ipynb  the main report: written study plus all analysis code
-notebooks/    two helper notebooks: 00_preprocessing (runs and documents src/) and 01_eda
-src/          data processing (ingest, clean, events, placebo, sample), tested by tests/
-data/sample/  50-household demonstration sample (CC BY 4.0)
-outputs/      tables/, figures/, logs/ (full data); */sample/ holds the sample run's outputs
-pdf/          PDFs of the report and the two helper notebooks
-graphical_abstract.py  draws the README's graphical abstract from outputs/tables/ (`make abstract`)
-config.yaml   every tunable number
-Makefile      `make all` (full data) and `make sample` (demonstration)
+dynamic-pricing-equity/
+├── README.md                  this file
+├── report.ipynb               main report: the written study and all analysis code (§6), Appendices A–C
+├── notebooks/                 helper notebooks, run before the report
+│   ├── 00_preprocessing.ipynb   runs and documents src/: ingest, clean, events, placebo, ±3 h events
+│   └── 01_eda.ipynb             exploratory analysis and the clock-alignment check
+├── src/                       data-processing modules (used by 00_preprocessing)
+│   ├── common.py                shared helpers: config, paths, run modes, DuckDB, stage logs
+│   ├── ingest.py                raw CSVs + Tariffs.xlsx → Parquet
+│   ├── clean.py                 cleaning, clock alignment, coverage, 2013 panel
+│   ├── events.py                price events, event windows, control days
+│   ├── placebo.py               fake events for the placebo tests
+│   └── sample.py                builds the 50-household sample in data/sample/
+├── tests/                     pytest for the src/ modules (small synthetic data)
+├── data/
+│   ├── sample/                50-household demonstration sample, 2013 (CC BY 4.0) + its README
+│   ├── raw/                   full download goes here (not committed)
+│   ├── interim/               intermediate Parquet files (generated, not committed)
+│   └── processed/             analysis-ready Parquet files (generated, not committed)
+├── outputs/
+│   ├── tables/                results tables (CSV); sample/ = the sample run's tables
+│   ├── figures/               figures, incl. graphical_abstract.png; sample/ = the sample run's figures
+│   └── logs/                  one log per stage: rows in/out, drops and key numbers; sample/ likewise
+├── pdf/                       PDFs of report.ipynb and the two helper notebooks (`make pdf`)
+├── graphical_abstract.py      draws the graphical abstract from outputs/tables/ (`make abstract`)
+├── config.yaml                every tunable number: prices, thresholds, windows, seeds
+├── Makefile                   `make all` (full data), `make sample` (demonstration), `make pdf`
+├── requirements.txt           Python packages (unpinned)
+├── requirements-lock.txt      exact versions used
+├── pytest.ini                 test settings
+└── LICENSE                    MIT licence for the code
 ```
 
 ---
