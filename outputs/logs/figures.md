@@ -1,6 +1,6 @@
 # Stage log: figures (study plan 5.7)
 
-- Run: 2026-12-10T11:35:07 (full data)
+- Run: 2026-12-14T15:31:13 (full data)
 - Produced by `report.ipynb` §6.2 and §6.3; redraws saved results from §6.1–6.3, no new estimation
 - Households: 1,038 ToU (figures 2-3), 4,071 Std (reference outline in figure 2)
 - Outputs: fig1_event_study.png, fig2_bill_distributions.png, fig3_components_scatter.png, fig4_rq2_evening_peak.png
@@ -10,7 +10,7 @@
 - Fig 1 High: Before + after (6 h each side), kWh per household per event:   all events: -0.042 (95% CI -0.084 to +0.000)   clean events: +0.010 (95% CI -0.015 to +0.035)
 - Fig 1 Low: Before + after (6 h each side), kWh per household per event:   all events: -0.055 (95% CI -0.088 to -0.023)   clean events: -0.019 (95% CI -0.042 to +0.005)
 - Fig 2 B − A: price-schedule effect: mean −£6.10 (95% CI −£6.91 to −£5.32);  74% of households below 0
-- Fig 2 C − B: behavioural component: mean −£7.03 (95% CI −£7.95 to −£6.13);  71% of households below 0
+- Fig 2 C − B: behavioural component (est.): mean −£7.03 (95% CI −£7.95 to −£6.13);  71% of households below 0
 - Fig 2 C − A: total bill change: mean −£13.14 (95% CI −£14.37 to −£11.97);  84% of households below 0
 - Fig 3 quadrant routine helps, response helps: 52.4%
 - Fig 3 quadrant routine hurts, response helps: 18.9%

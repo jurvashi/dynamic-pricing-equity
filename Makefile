@@ -29,6 +29,8 @@ sample:
 
 # PDFs of the report and every notebook, with their committed outputs (HTML via nbconvert, then headless Chrome).
 CHROME ?= /Applications/Google Chrome.app/Contents/MacOS/Google Chrome
+# Links to repository files must point to GitHub: printed as they are, Chrome would turn them into local file:// paths.
+REPO_URL := https://github.com/jurvashi/dynamic-pricing-equity/blob/main/
 NOTEBOOKS := report.ipynb $(sort $(wildcard notebooks/*.ipynb))
 pdf:
 	mkdir -p pdf/html
@@ -36,7 +38,8 @@ pdf:
 		name=$$(basename $$nb .ipynb); \
 		.venv/bin/jupyter nbconvert --to html --output-dir pdf/html --output $$name \
 			--TagRemovePreprocessor.enabled=True --TagRemovePreprocessor.remove_cell_tags='{"hide-appendix"}' $$nb && \
-		sed -i.bak 's#</head>#<style>pre, code, .jp-OutputArea-output pre { white-space: pre-wrap !important; overflow-wrap: anywhere; } .jp-RenderedHTMLCommon table { font-size: 85%; }</style></head>#' pdf/html/$$name.html && \
+		sed -E -i.bak -e 's#</head>#<style>pre, code, .jp-OutputArea-output pre { white-space: pre-wrap !important; overflow-wrap: anywhere; } .jp-RenderedHTMLCommon table { font-size: 85%; }</style></head>#' \
+			-e 's#href="(README.md|notebooks/|pdf/)#href="$(REPO_URL)\1#g' pdf/html/$$name.html && \
 		"$(CHROME)" --headless=new --disable-gpu --no-pdf-header-footer --run-all-compositor-stages-before-draw \
 			--virtual-time-budget=20000 --print-to-pdf="$(CURDIR)/pdf/$$name.pdf" "file://$(CURDIR)/pdf/html/$$name.html" || exit 1; \
 	done

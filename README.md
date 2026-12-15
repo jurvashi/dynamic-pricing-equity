@@ -5,9 +5,9 @@ Household responses to price events and their bill consequences in the Low Carbo
 
 ## Abstract
 
-Dynamic electricity tariffs reward households that can move their use and may cost those that cannot. Using half-hourly smart-meter data from the Low Carbon London trial (2013; 1,038 dynamic-tariff and 4,071 flat-tariff households), I ask how dynamic-tariff households changed their use during price events, and what that meant for their bills. A difference-in-differences model, comparing each household with its own routine and with flat-tariff households, finds use 6.5 % lower during High-price and 5.8 % higher during Low-price half-hours. A placebo test with a pass rule fixed in advance failed narrowly, so these are associations, not causal effects. There is no evidence that the High-price reduction reappeared in the six hours around events. Using a per-household model of usual use to split each bill change, 84 % of dynamic-tariff households paid less than on the flat tariff, on average £13.14 a year: £6.10 from the price schedule itself and £7.03 from the behavioural component. Households whose usual use falls heavily in the evening peak gained least; on average, the schedule alone raised their bill. The main estimates keep their sign and significance under 80 % and 95 % coverage rules and a ±3 h event window.
+Dynamic electricity tariffs reward households that can move their use and may cost those that cannot. Using half-hourly smart-meter data from the Low Carbon London trial (2013; 1,038 dynamic-tariff and 4,071 flat-tariff households), I ask how dynamic-tariff households changed their use during price events, and what that meant for their bills. A difference-in-differences model, comparing each household with its own routine and with flat-tariff households, finds use 6.5 % lower during High-price and 5.8 % higher during Low-price half-hours. A placebo test with a pass rule fixed in advance failed narrowly, so these are associations, not causal effects. There is no evidence that the High-price reduction reappeared in the six hours around events. I then use a per-household model of usual use to split each bill change. An estimated 84 % of dynamic-tariff households paid less than they would have under the flat tariff. Across all dynamic-tariff households, the average estimated annual bill reduction was £13.14, comprising approximately £6.10 from the price schedule and £7.03 from the estimated behavioural component. Households whose usual use falls heavily in the evening peak gained least; on average, the schedule alone raised their bill. The main estimates keep their sign and significance under 80 % and 95 % coverage rules and a ±3 h event window.
 
-![Graphical abstract: (1) the data and the 2013 prices; (2) ToU households used 6.5 % less in High-price and 5.8 % more in Low-price half-hours; (3) the mean bill fell by £13.14 a year, £6.10 from the price schedule and £7.03 from changed behaviour; (4) households with the most evening use gained least, and for them the schedule alone raised the bill.](outputs/figures/graphical_abstract.png)
+![Graphical abstract: (1) the data and the 2013 prices; (2) ToU households used 6.5 % less in High-price and 5.8 % more in Low-price half-hours; (3) across all ToU households, the mean estimated bill reduction was £13.14 a year, £6.10 from the price schedule and £7.03 from the estimated behavioural component; (4) households with the most evening use gained least, and for them the schedule alone raised the bill.](outputs/figures/graphical_abstract.png)
 
 *Graphical abstract. Every number is read from `outputs/tables/` by [graphical_abstract.py](graphical_abstract.py) (`make abstract`).*
 
@@ -49,15 +49,19 @@ The placebo test failed narrowly (fake Low events: −0.00203 kWh per half-hour,
 
 ### RQ2: who gains on the dynamic tariff? (report §6.3)
 
-Each ToU household's bill change is split into a **price-schedule effect** (usual use at dynamic vs flat prices, B − A) and a **behavioural component** (actual vs usual use at dynamic prices, C − B).
+Each ToU household's bill change is split into a **price-schedule effect** (usual use at dynamic vs flat prices, B − A) and an **estimated behavioural component** (actual vs usual use at dynamic prices, C − B).
+
+The behavioural component represents the difference between observed consumption and model-predicted usual consumption, both priced at the dynamic rates. It should be interpreted as an accounting decomposition rather than a separately identified causal effect.
 
 | Hypothesis | Result (£ per household per year, 95 % CI) |
 |---|---|
-| **H2a.** Most pay less, mostly because of the price schedule | **Partly supported:** 84 % pay less, on average −£13.14 (−14.37 to −11.97). But the schedule (−£6.10) is only 46 % of the saving. |
-| **H2b.** Behavioural savings are small and concentrated in a few households | **Not supported:** −£7.03 (−7.95 to −6.13), about half the saving, and no more concentrated than model noise. |
+| **H2a.** Most pay less, mostly because of the price schedule | **Partly supported:** an estimated 84 % pay less. The mean change across all ToU households is −£13.14 (−14.37 to −11.97), but the schedule (−£6.10) is only 46 % of it. |
+| **H2b.** Behavioural savings are small and concentrated in a few households | **Not supported:** the estimated component averages −£7.03 (−7.95 to −6.13) across all ToU households, about half the saving, and is no more concentrated than model noise. |
 | **H2c.** Some households lose despite responding, because their routine falls in High-price times | **Inconclusive:** 16 % pay more, but per-household behavioural components are too noisy to test this. |
 
-A placebo-window check (added after results) found no sign that the behavioural component is model bias: +£0.13 (CI −0.59 to +0.82).
+The two parts are rounded separately, so they add up to £13.13, not £13.14 (unrounded: 6.102 + 7.034 = 13.136).
+
+A placebo-window check (added after results) found no sign that the average behavioural component is model bias: +£0.13 (CI −0.59 to +0.82).
 
 **Robustness** (report §6.4): all headline estimates keep their sign and significance with 80 % or 95 % coverage and with a ±3 h event window.
 

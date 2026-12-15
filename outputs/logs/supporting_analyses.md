@@ -1,7 +1,7 @@
 # Stage log: supporting analyses (report Appendix B)
 
-- Run: 2026-12-10T12:02:46 (full data)
-- Produced by `report.ipynb` Appendix B; runtime 481 s; peak memory of the report kernel so far 11.6 GB
+- Run: 2026-12-14T15:56:26 (full data)
+- Produced by `report.ipynb` Appendix B; runtime 371 s; peak memory of the report kernel so far 11.0 GB
 - Sensitivity A under the placebo rule: PASS (the verdict under the rule fixed in advance stays FAIL)
 - Flat-tariff false-response check (D27, pre-set): **PASS**; uninformative by construction
 

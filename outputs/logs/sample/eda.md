@@ -1,7 +1,7 @@
 # Stage log: eda
 
-- Run: 2026-12-10T12:06:17 (SAMPLE (demonstration only, not the study's findings))
-- Produced by `notebooks/01_eda.ipynb` (self-contained); runtime 5 s
+- Run: 2026-12-14T14:25:55 (SAMPLE (demonstration only, not the study's findings))
+- Produced by `notebooks/01_eda.ipynb` (self-contained); runtime 7 s
 - Main sample: coverage >= 90%
 - Figures: `eda_coverage.png`, `eda_event_calendar.png`, `eda_daily_use_distribution.png`, `eda_daily_load.png`, `eda_alignment_check.png`
 - Tables: `eda_group_comparison.csv`, `eda_alignment_check.csv`

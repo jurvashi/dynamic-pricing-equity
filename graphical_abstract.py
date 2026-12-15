@@ -17,7 +17,7 @@ ROOT = Path(__file__).resolve().parent
 TAB = ROOT / "outputs" / "tables"
 OUT = ROOT / "outputs" / "figures" / "graphical_abstract.png"
 
-# Same colours as the report: blue = price schedule, orange = changed behaviour (reference palette slots 1 and 2).
+# Same colours as the report: blue = price schedule, orange = estimated behavioural component (reference palette slots 1 and 2).
 BLUE, ORANGE, TEXT, TEXT2, GRID, NEUTRAL = "#257de0", "#f47230", "#191919", "#666666", "#e6e6e6", "#8c8c8c"
 plt.rcParams.update({"font.family": "sans-serif", "font.size": 9, "axes.edgecolor": GRID, "axes.labelcolor": TEXT2,
                      "xtick.color": TEXT2, "ytick.color": TEXT2, "axes.spines.top": False,
@@ -100,7 +100,7 @@ ax = fig.add_subplot(gs[2])
 q = {"schedule": "B − A: price-schedule effect (mean)", "behaviour": "C − B: behavioural component (mean)",
      "total": "C − A: total change (mean)"}
 s, b, t = (bills.loc[q[k]] for k in ("schedule", "behaviour", "total"))
-bars = [("Price\nschedule", 0, s.estimate, BLUE, s), ("Changed\nbehaviour", s.estimate, b.estimate, ORANGE, b),
+bars = [("Price\nschedule", 0, s.estimate, BLUE, s), ("Behavioural\ncomponent\n(estimated)", s.estimate, b.estimate, ORANGE, b),
         ("Total", 0, t.estimate, "#4d4d4d", t)]
 for i, (lab, base, v, col, r) in enumerate(bars):
     ax.bar(i, v, bottom=base, width=0.6, color=col)
@@ -116,14 +116,14 @@ ax.tick_params(axis="x", length=0)
 ax.grid(axis="y", color=GRID, lw=0.6)
 ax.set_axisbelow(True)
 share = bills.loc["H2a: share paying less (C − A < 0)"].estimate
-title(ax, "3", "Bill change, split in two", "mean ToU household, 95 % CI")
-note(ax, f"{share * 100:.0f} % of ToU households paid less\nthan on the flat tariff; about half of\n"
-        "the saving came from the schedule itself")
+title(ax, "3", "Bill change, split in two", "mean across all ToU households, 95 % CI")
+note(ax, f"{share * 100:.0f} % of ToU households paid less than\non the flat tariff. About half of the mean\n"
+        "saving came from the schedule itself")
 
 # ---- 4. Who gains: by evening-peak share -------------------------------------------------------------------------
 ax = fig.add_subplot(gs[3])
 w = 0.36
-for comp, col, dx, lab in [("B − A", BLUE, -w / 2, "price schedule"), ("C − B", ORANGE, w / 2, "changed behaviour")]:
+for comp, col, dx, lab in [("B − A", BLUE, -w / 2, "price schedule"), ("C − B", ORANGE, w / 2, "behavioural (estimated)")]:
     d = quint[quint.component == comp].sort_values("quintile")
     ax.bar(d.quintile + dx, d.mean_gbp_year, width=w - 0.04, color=col, label=lab)
 tot = quint[quint.component == "C − A"].sort_values("quintile")
